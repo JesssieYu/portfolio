@@ -1,0 +1,170 @@
+:root{
+  --accent: #ff6ea7;
+  --bg: #fff5f7;
+  --text: #2b2b2b;
+  --card: #ffffff;
+  --muted: #6b7280;
+}
+
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,h2,h3{
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  line-height:1.25;
+  margin:0 0 .6em;
+}
+p{ margin:0 0 1rem; }
+
+
+a:link    { color:#e83e8c; }
+a:visited { color:#a64cb6; }
+a:hover   { color:#c22573; text-decoration:underline; }
+a:active  { color:#ff4d94; }
+
+
+
+
+.container{
+  max-width:960px;
+  margin:0 auto;
+  padding:24px;
+}
+.card{
+  background:var(--card);
+  border:1px solid #f1cfe0;
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+  box-shadow:0 10px 25px rgba(255,110,167,.12);
+}
+
+
+
+
+
+.highlight{
+  background:#fff0f6;
+  padding:2px 6px;
+  border-radius:6px;
+}
+.note{
+  border-left:4px solid var(--accent);
+  background:#fff0f6;
+  padding:10px 12px;
+  margin:12px 0;
+  color:#7a3145;
+}
+
+
+
+
+
+#hero{
+  background: linear-gradient(180deg, #ffe3ec, #fff);
+  border-bottom:1px solid #f6cadd;
+  padding:40px 24px;
+}
+
+.avatar{
+  float: left;
+  width: 240px;       
+  height: auto;       
+  border-radius: 12px;
+  margin: 0 20px 12px 0;
+  object-fit: cover;
+  border: 2px solid #ffd1e1;
+  box-shadow: 0 8px 20px rgba(255,110,167,.12);
+}
+.clearfix::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+
+
+ul{
+  list-style-position: outside;
+  margin: 0 0 1rem 1.25rem;   
+  padding-left: 0;            
+}
+li{ margin: .25rem 0; }
+
+
+.flow-break{ clear: both; }
+
+footer{ margin:32px 0; font-size:.95rem; color:var(--muted); }
+header nav a{ margin: 0 .25rem; }
+
+
+/* SVG LOGO */
+.jy-logo { display: block; margin: 8px auto 0; }
+.jy-logo a { cursor: pointer; }
+
+.logo-base {
+  fill: #6d28d9;
+  stroke: #ffffff;
+  stroke-width: 6;
+  transition: transform .2s ease, stroke-width .2s ease, fill .2s ease;
+}
+.link-badge:hover .logo-base {
+  fill: #7c3aed;
+  stroke-width: 8;
+}
+.link-badge:active .logo-base {
+  fill: #4c1d95;
+}
+
+.logo-ribbon {
+  fill: #ffffff;
+  fill-opacity: 0.9;
+  stroke: #111827;
+  stroke-width: 2;
+  transition: transform .2s ease, fill-opacity .2s ease;
+}
+.link-ribbon:hover .logo-ribbon {
+  transform: translateY(-2px) rotate(-1deg);
+  fill-opacity: 1;
+}
+.link-ribbon:active .logo-ribbon {
+  transform: translateY(0) rotate(0deg);
+}
+
+.logo-underline {
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+.logo-text {
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  letter-spacing: 1px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #111827;
+  paint-order: stroke;
+  stroke: rgba(255,255,255,0.75);
+  stroke-width: 1.5;
+  transition: transform .2s ease, fill .2s ease;
+}
+.link-text:hover .logo-text {
+  transform: scale(1.03);
+  fill: #0b0f1a;
+}
+.link-text:active .logo-text {
+  transform: scale(0.99);
+}

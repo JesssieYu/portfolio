@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessie (Jiaao) Yu Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, assured, unhurried: an experienced practitioner's record, not a pitch
+   IDEA a bound ledger: dated rows, ruled lines, work kept one quiet click away
+   COLOUR off-white stock, stone, graphite ink; no accent, no shadow, no radius
+   TYPE Libre Caslon Display for titles, Hanken Grotesk light for text and small caps
+   LAYOUT wide margins, asymmetric two-column spreads, hairline rules; single light theme by choice */
+:root{color-scheme:light;
+ --bg:#fafaf8;--stone:#eeede9;--ink:#22211e;--mute:#86827b;--line:#dddbd5;--line2:#c9c6bf;
+ --disp:"Libre Caslon Display","Didot","Bodoni 72",Georgia,serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;line-height:1.02;margin:0;text-wrap:balance}
+b,strong{font-weight:500}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.sc{font:400 11.5px/1.4 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.ln{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1);padding-bottom:2px}
+.ln:hover,.ln:focus-visible{background-size:100% 1px}
+.ul{border-bottom:1px solid var(--line2);padding-bottom:1px;transition:border-color .3s ease}
+.ul:hover{border-color:var(--ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.photo{filter:saturate(.82) contrast(.98)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(6px)}
+.hd .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;min-height:68px;border-bottom:1px solid var(--line)}
+.mark{font:400 13px var(--text);letter-spacing:.28em;text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;gap:0 30px}
+.nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:10px 0;transition:color .3s ease}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
+@media(max-width:700px){.hd .wrap{padding-top:14px;padding-bottom:6px}.nav{column-gap:20px}}
+</style>
+<header class="hd"><div class="wrap">
+  <a class="mark" href="#home">Jessie (Jiaao) Yu</a>
+  <nav class="nav" aria-label="Main"><a href="#home">Portfolio</a><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+</div><div class="prog" aria-hidden="true"></div></header>
+
+<main id="view"></main>
+
+<style>
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px 36px;border-top:1px solid var(--line)}
+</style>
+<footer class="ft"><div class="wrap"><span class="sc">Jessie (Jiaao) Yu · New York</span><span class="sc">Learning design &amp; educational technology</span></div></footer>
+
+<style>
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,7vw,120px);padding-block:clamp(56px,9vw,140px) clamp(56px,8vw,120px);align-items:end}
+.hero h1{font-size:clamp(46px,6.4vw,100px);line-height:1}
+.hero .by{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 44px;margin-top:clamp(36px,5vw,64px);padding-top:18px;border-top:1px solid var(--line)}
+.hero .by div{font-size:14.5px}
+.hero .by .sc{display:block;margin-bottom:4px}
+.hero figure{margin:0}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.hero figcaption{margin-top:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{max-width:300px;order:-1}.hero .by{grid-template-columns:1fr}}
+.brief{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:24px;padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.brief p{margin:0;font:400 clamp(24px,2.5vw,36px)/1.32 var(--disp);max-width:34em}
+.brief p+p{margin-top:1em;font:300 17px/1.7 var(--text);color:var(--mute);max-width:62ch}
+@media(max-width:760px){.brief{grid-template-columns:1fr}}
+
+/* record (timeline) */
+.rec{padding-block:clamp(48px,7vw,104px)}
+.rec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.rec-h h2{font-size:clamp(44px,5.6vw,84px)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.ctl button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.ctl button sup{font-size:9.5px;letter-spacing:0;margin-left:3px}
+.ctl button:hover{color:var(--ink)}
+.ctl button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.ctl button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.ctl .div{width:1px;height:12px;background:var(--line2);align-self:center}
+@media(max-width:900px){.ctl .div{display:none}}
+.yg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;border-bottom:1px solid var(--line)}
+.yg .yn{font:400 clamp(56px,6.4vw,104px)/1 var(--disp);color:var(--ink);padding-top:22px}
+.yg .yn span{position:sticky;top:96px;display:block}
+.rows{border-left:1px solid var(--line)}
+.row{border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 150px 22px;gap:20px;align-items:baseline;padding:24px 0 24px 28px;transition:padding .4s cubic-bezier(.2,.7,.2,1)}
+.rh:hover{padding-left:36px}
+.rh:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+.rh .d{font-size:13.5px;color:var(--mute);font-variant-numeric:oldstyle-nums}
+.rh h3{font-size:clamp(24px,2.3vw,34px);line-height:1.1}
+.rh .org{display:block;font:300 15px var(--text);color:var(--mute);margin-top:6px}
+.rh .k{text-align:right}
+.rh .pm{position:relative;width:13px;height:13px;justify-self:end;align-self:center}
+.rh .pm::before,.rh .pm::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1px;background:var(--ink);transition:transform .4s ease}
+.rh .pm::after{transform:rotate(90deg)}
+.rh[aria-expanded=true] .pm::after{transform:rotate(0)}
+.rd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.rd.on{grid-template-rows:1fr}
+.rd>div{overflow:hidden}
+.rdi{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:0 0 34px 28px}
+.rdi .lead{grid-column:2/4;margin:0;font-size:18px;max-width:64ch}
+.rdi h4{margin:0 0 8px}
+.rdi ul{margin:0;padding:0;list-style:none}
+.rdi li{padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.rdi blockquote{margin:0;font:400 clamp(20px,1.7vw,24px)/1.35 var(--disp)}
+.rdi .c2{grid-column:2}.rdi .c3{grid-column:3}
+.rdi .go{grid-column:2/4;display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:6px}
+.rdi .go a,.rdi .go button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.rdi .go a:focus-visible,.rdi .go button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.rdi .thumbs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:14px}
+.rdi .thumbs a{width:180px}
+.rdi .thumbs img{width:180px;aspect-ratio:4/3;object-fit:cover;object-position:top;transition:opacity .3s ease}
+.rdi .thumbs a:hover img{opacity:.85}
+.rdi .thumbs span{display:block;font-size:13.5px;margin-top:6px}
+.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/3;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s ease;background:var(--stone)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+.peek.on{opacity:1}
+@media(max-width:900px){.yg{grid-template-columns:1fr;gap:0}.yg .yn{padding-top:26px}.yg .yn span{position:static}.rows{border-left:0}
+ .rh{grid-template-columns:minmax(0,1fr) 16px;padding-left:0;gap:6px 14px}.rh:hover{padding-left:0}.rh .d{grid-column:1}.rh .k{display:none}.rh>div{grid-column:1}.rh .pm{grid-row:1/3;grid-column:2}
+ .rdi{grid-template-columns:1fr;padding-left:0}.rdi>*{grid-column:1/-1!important}.peek{display:none}}
+
+/* closing */
+.close{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:clamp(56px,8vw,120px);border-top:1px solid var(--line)}
+.close h2{font-size:clamp(40px,5.6vw,84px)}
+.close .links{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:28px}
+.close .links a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+@media(max-width:760px){.close{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* work index */
+.wi{padding-block:clamp(48px,8vw,120px) 0}
+.wi h1{font-size:clamp(56px,8vw,128px)}
+.wi .intro{margin:22px 0 0;max-width:56ch;color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,6vw,88px) 24px;padding-block:clamp(48px,7vw,104px)}
+.wcard{display:block}
+.wcard .im{overflow:hidden;background:var(--stone)}
+.wcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wcard:hover img{transform:scale(1.025)}
+.wcard .cap{display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+.wcard h3{font-size:clamp(24px,2.2vw,32px)}
+.wcard p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.wcard .fact{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:28px;font:400 clamp(64px,8vw,120px)/1 var(--disp);background:var(--stone)}
+.w-a{grid-column:1/8}.w-b{grid-column:9/13;align-self:end}.w-c{grid-column:2/7}.w-d{grid-column:8/13}
+@media(max-width:820px){.wgrid>*{grid-column:1/-1!important}}
+
+/* case study */
+.cs{padding-top:clamp(36px,5vw,72px)}
+.cs .back{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cs .back:hover{color:var(--ink)}
+.cs h1{font-size:clamp(50px,7.6vw,124px);margin:clamp(28px,4vw,52px) 0 0;max-width:13ch}
+.cs .lede{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;margin-top:clamp(28px,4vw,48px)}
+.cs .lede p{margin:0;font:400 clamp(22px,2.2vw,32px)/1.32 var(--disp);max-width:30em}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(36px,5vw,64px)}
+.meta div{padding:14px 18px 16px 0;font-size:15px}
+.meta div+div{padding-left:18px;border-left:1px solid var(--line)}
+.meta .sc{display:block;margin-bottom:6px}
+.cs .acts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+.cs .acts a,.cs .acts button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.cs .acts :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.cs .hi{margin-top:clamp(36px,5vw,64px);background:var(--stone)}
+.cs .hi img{width:100%;max-height:80vh;object-fit:cover;object-position:top}
+.cs .hi button{all:unset;display:block;width:100%;cursor:zoom-in}
+.cs .hi.fact{padding:clamp(28px,5vw,72px);font:400 clamp(90px,14vw,220px)/.9 var(--disp)}
+.cs .hi.fact span{display:block;font:300 17px var(--text);color:var(--mute);margin-top:16px}
+.sx{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr) minmax(0,2fr);gap:24px;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.sx:first-of-type{margin-top:clamp(40px,6vw,80px)}
+.sx .sc{padding-top:6px}
+.sx p{margin:0 0 14px;font-size:18px;max-width:62ch}
+.sx ul{margin:0;padding:0;list-style:none;max-width:64ch}
+.sx li{padding:12px 0;border-top:1px solid var(--line);font-size:17px}
+.sx li:first-child{border-top:0;padding-top:0}
+.sx.rf p{font:400 clamp(24px,2.3vw,32px)/1.3 var(--disp)}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px) 24px;margin-top:clamp(28px,4vw,56px)}
+.pl.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pl figure{margin:0}
+.pl .im{all:unset;display:block;width:100%;background:var(--stone);overflow:hidden}
+.pl button.im{cursor:zoom-in}
+.pl img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pl button.im:hover img{transform:scale(1.025)}
+.pl figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.nx{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:clamp(40px,6vw,88px);margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--ink)}
+.nx h2{font-size:clamp(40px,5.4vw,80px);transition:letter-spacing .6s ease}
+.nx:hover h2{letter-spacing:.01em}
+@media(max-width:820px){.cs .lede,.sx,.nx{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(3){padding-left:0;border-left:0}.pl,.pl.three{grid-template-columns:1fr}}
+
+/* about + contact */
+.ab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,7fr);padding-block:clamp(48px,8vw,120px)}
+.ab .ph{grid-column:1}
+.ab .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;position:sticky;top:100px}
+.ab .tx{grid-column:3}
+.ab h1{font-size:clamp(44px,5.6vw,88px);margin-bottom:clamp(28px,4vw,48px)}
+.ab .tx p{margin:0 0 18px;max-width:60ch}
+.ab .tx p.big{font:400 clamp(22px,2.1vw,30px)/1.35 var(--disp)}
+@media(max-width:820px){.ab{grid-template-columns:1fr}.ab .ph,.ab .tx{grid-column:1}.ab .ph{max-width:320px;margin-bottom:32px}}
+.otc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,56px) 24px;padding-bottom:clamp(48px,7vw,104px)}
+.otc figure{margin:0}
+.otc img{width:100%;object-fit:cover}
+.otc figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.otc figcaption span{color:var(--mute)}
+.o1{grid-column:1/6}.o1 img{aspect-ratio:4/5}
+.o2{grid-column:7/13;align-self:end}.o2 img{aspect-ratio:3/2}
+.o3{grid-column:3/9}.o3 img{aspect-ratio:3/2;object-position:center 35%}
+.o4{grid-column:10/13;align-self:center}
+.o5{grid-column:2/10}.o5 img{aspect-ratio:3/2}
+.xp{margin-top:clamp(48px,7vw,96px)}
+.xh{font-size:clamp(36px,4.4vw,64px);padding-bottom:20px;border-bottom:1px solid var(--ink);margin:0}
+.xi{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,4fr);gap:20px 40px;padding:36px 0;border-bottom:1px solid var(--line)}
+.xi h3{font-size:clamp(22px,2vw,30px);margin:0 0 6px}
+.xi .o{display:block;color:var(--mute);font-size:15px;margin-bottom:14px}
+.xi p{margin:0 0 12px;max-width:62ch}
+.xi ul{margin:0 0 14px;padding-left:18px;max-width:62ch}.xi li{margin:0 0 6px}
+.xi .lk{display:flex;gap:22px;flex-wrap:wrap}
+.xph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.xph figure:first-child{grid-column:1/-1}
+.xph figure{margin:0}.xph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.xph figcaption{font-size:13px;color:var(--mute);padding-top:6px}
+.pj{margin-top:clamp(64px,9vw,128px)}
+.cmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(28px,4vw,56px);padding-bottom:clamp(48px,7vw,104px)}
+.cmc{margin:0}.cmc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:16px}
+.cmc h3{font-size:clamp(22px,2vw,30px);margin:0 0 10px}.cmc p{margin:0;max-width:56ch}
+.cmc .sc{display:block;margin-bottom:10px}
+.tie{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,7fr);padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--line)}
+.tie>div{grid-column:3}.tie p{margin:0 0 18px;max-width:60ch}.tie p.big{font:400 clamp(22px,2.1vw,30px)/1.35 var(--disp)}
+@media(max-width:800px){.xi{grid-template-columns:1fr}.cmg{grid-template-columns:1fr}.tie{grid-template-columns:1fr}.tie>div{grid-column:1}}
+.o4 p{margin:0;font:400 clamp(22px,2vw,28px)/1.35 var(--disp)}
+@media(max-width:820px){.otc>*{grid-column:1/-1!important}}
+.qa{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.qa details{border-top:1px solid var(--line)}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:400 clamp(21px,1.9vw,27px) var(--disp)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;width:13px;height:13px;flex:none}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1px;background:var(--ink);transition:transform .4s ease}
+.qa summary i::after{transform:rotate(90deg)}
+.qa details[open] summary i::after{transform:rotate(0)}
+.qa details p{margin:0 0 22px;max-width:64ch;color:var(--mute)}
+@media(max-width:760px){.qa{grid-template-columns:1fr}}
+.ct{padding-block:clamp(64px,10vw,160px)}
+.ct .sc{display:block;margin-bottom:24px}
+.ct .em{font:400 clamp(36px,6.4vw,104px)/1 var(--disp);overflow-wrap:anywhere;user-select:all}
+.ct .row2{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);align-items:baseline}
+.ct .row2 a,.ct .row2 button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.ct .row2 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* research direction */
+.rs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.rs .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rs .g>div{padding:0 24px;border-left:1px solid var(--line)}
+.rs .g>div:first-child{padding-left:0;border-left:0}
+.rs h3{font-size:clamp(21px,1.8vw,26px);line-height:1.28;margin-top:12px}
+.rs p{font-size:15.5px;margin:12px 0 0;color:var(--mute)}
+.rs ul{margin:12px 0 0;padding:0;list-style:none}
+.rs li{padding:10px 0;border-top:1px solid var(--line)}
+.rs li:first-child{border-top:0;padding-top:0}
+.rs li a{font:400 20px/1.25 var(--disp)}
+.rs li span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:900px){.rs,.rs .g{grid-template-columns:1fr}.rs .g>div{padding:22px 0 0;border-left:0}.rs .g>div+div{margin-top:22px;border-top:1px solid var(--line)}}
+/* selected + further work */
+.sel{display:grid;gap:clamp(64px,9vw,136px);padding-block:clamp(48px,7vw,104px)}
+.si{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.si.r{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.si.r .im{order:2}
+.si .im{background:var(--stone);overflow:hidden}
+.si img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.si:hover img{transform:scale(1.02)}
+.si .fact{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,48px);font:400 clamp(80px,11vw,170px)/.9 var(--disp)}
+.si .fact span{font:300 16px var(--text);color:var(--mute);margin-top:14px}
+.si h2{font-size:clamp(36px,4vw,60px);margin:14px 0 18px}
+.si p{margin:0 0 18px;color:var(--mute);max-width:44ch}
+.si .tx>.sc{display:block}
+.si .more{display:table;margin-top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;background-size:100% 1px}
+.si:hover .more{background-size:0 1px}
+@media(max-width:820px){.si,.si.r{grid-template-columns:1fr}.si.r .im{order:0}}
+.fw{margin-bottom:clamp(48px,7vw,104px)}
+.fw h2{font-size:clamp(36px,4.4vw,64px);padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.fw a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,2fr);gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s cubic-bezier(.2,.7,.2,1)}
+.fw a:hover{padding-left:8px}
+.fw h3{font-size:clamp(22px,2vw,30px)}
+.fw .c{color:var(--mute);font-size:15px}
+.fw .y{text-align:right}
+.wr .g{margin-bottom:clamp(40px,6vw,88px)}
+.wr .g>p{color:var(--mute);max-width:62ch;margin:14px 0 0}
+.wr button.it{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2fr);gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s cubic-bezier(.2,.7,.2,1)}
+.wr button.it:hover{padding-left:8px}
+.wr button.it:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.wr .it h3{font-size:clamp(21px,1.9vw,28px)}
+.wr .it .c{color:var(--mute);font-size:15px}
+.wr .it .y{text-align:right}
+@media(max-width:820px){.wr button.it{grid-template-columns:1fr;gap:4px}.wr .it .y{text-align:left}}
+@media(max-width:820px){.fw a{grid-template-columns:1fr;gap:4px}.fw .y{text-align:left}}
+.sx.gr li{font-size:15.5px}
+/* cv */
+.cv{padding-block:clamp(48px,8vw,120px)}
+.cv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--ink)}
+.cv h1{font-size:clamp(48px,6.4vw,96px)}
+.cv-h p{margin:14px 0 0;color:var(--mute)}
+.pbtn{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.pbtn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.cvs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:28px;border-bottom:1px solid var(--line)}
+.cvs .sc{padding-top:4px}
+.cvr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding-bottom:18px}
+.cvr+.cvr{padding-top:18px;border-top:1px solid var(--line)}
+.cvr:last-child{padding-bottom:0}
+.cvr .d{color:var(--mute);font-size:14.5px}
+.cvr b{display:block;font-weight:500}
+.cvr .o{display:block;color:var(--mute);font-size:15px}
+.cvr p{margin:6px 0 0;font-size:15.5px;max-width:68ch}
+@media(max-width:760px){.cvs,.cvr{grid-template-columns:1fr;gap:4px}}
+@media print{.hd,.ft,.pbtn,.peek,.viewer{display:none!important}body{background:#fff;font-size:10pt}.wrap{max-width:none;padding:0}.cv{padding:0}.cvs{break-inside:avoid;padding-block:14px}.cv h1{font-size:34pt}}
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(250,250,248,.97);display:none;flex-direction:column;padding:14px max(3vw,12px) max(3vw,12px)}
+.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.vbar h3{font-size:26px}
+.vbar div{display:flex;gap:28px}
+.vbar a,.vbar button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.viewer iframe{flex:1;width:100%;border:1px solid var(--line);background:#fff}
+img.zoom{cursor:zoom-in}
+img.zoom:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(250,250,248,.97);color:var(--ink)}
+.lb::backdrop{background:transparent}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px max(3vw,16px) max(3vw,16px);box-sizing:border-box}
+.lb img{max-width:100%;max-height:calc(100% - 48px);object-fit:contain;cursor:zoom-out}
+.lb figcaption{font-size:14.5px;color:var(--mute);text-align:center;max-width:70ch}
+.lbx{all:unset;position:absolute;top:16px;right:max(3vw,16px);cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.lbx:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes lbin{from{opacity:0;transform:scale(.94)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero>div>*,.hero figure{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero>div>:nth-child(2){animation-delay:.14s}.hero>div>:nth-child(3){animation-delay:.28s}.hero figure{animation-delay:.2s}
+.rd.on .rdi{animation:rise .6s .08s cubic-bezier(.2,.7,.2,1) both}
+.qa details[open] p{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.lb[open]{animation:fade .3s ease}
+.lb[open] img{animation:lbin .5s cubic-bezier(.2,.7,.2,1)}
+img.zoom{transition:filter .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+img.zoom:hover{filter:none;transform:scale(1.015)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.prog{display:none}
+@supports (animation-timeline:view()){
+ .si,.fw>a,.xi,.cmc,.sx,.pl figure,.yg,.cvs,.wr .it,.rs .g>div,.otc>*,.tie,.qa,.close,.brief{animation:rise both cubic-bezier(.2,.7,.2,1);animation-timeline:view();animation-range:entry 0% entry 40%}
+ .prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform-origin:left;animation:grow linear both;animation-timeline:scroll(root)}
+}
+</style>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar"><h3 id="vt">Project</h3><div><a id="vnew" href="#" target="_blank" rel="noopener">Open in new tab</a><button id="vclose" type="button">Close</button></div></div>
+  <iframe id="vframe" title="Live project" allow="autoplay; fullscreen"></iframe>
+</div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+<dialog class="lb" id="lb" aria-label="Photo"><button type="button" class="lbx">Close</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+
+<script>
+{
+const P={
+review:{t:"Education Studies Program Review",cat:"Survey research and curriculum",y:"April 2026 – present",course:"NYU Steinhardt",role:"Undergraduate research assistant, survey co-designer and analyst",tools:"Survey design, analysis and synthesis",fact:["~40","survey responses from 12 alumni and about 30 current students"],
+ lede:"I helped survey current students and alumni about our degree program and turned what they told us into a curriculum reform proposal.",
+ s:[["Context","Our program wanted to know whether its curriculum prepares students for what comes after graduation. The people best placed to answer were the students still enrolled and the alumni already working."],
+ ["Method",["We surveyed two groups. About 30 current students told us how they experience the program now, and 12 alumni told us what it did and did not prepare them for. Participants received Amazon gift cards.","I mainly designed the alumni survey. It asked where graduates are now, how well the program prepared them, whether its name helped or hurt with employers, and what they wish they had learned. The current-student survey covered the same themes from the other side so we could compare the two. <a class=\"ln\" href=\"#\" data-open=\"projects/writing/survey-alumni.html\" data-title=\"Alumni Survey\">Alumni survey</a> · <a class=\"ln\" href=\"#\" data-open=\"projects/writing/survey-current.html\" data-title=\"Current Student Survey\">Current-student survey</a>","Our first report argues for moving Education Studies from a B.A. to a B.S., which allows more applied coursework, and supports a name change. It has five parts. They cover the introduction, the disadvantages of the current B.A., the advantages of a B.S., student needs and career goals, and proposed revisions. We wrote it as a team, and I worked on every part, adding evidence from the surveys."]],
+ ["Outcome","The proposal was submitted to the college."],
+ ["Grounding",["<b>Utilization-focused evaluation.</b> Patton (2008) argues that an evaluation should be judged by whether its findings are used. Ours went straight into a proposal for the college."]],
+ ["Reflection","This is the clearest example in my portfolio of learners' own answers shaping a design, and here the design was a whole degree program."]],plates:[]},
+gold:{t:"Perceptions of Higher Education",cat:"Mixed-methods research · acknowledged in a published article",y:"June – August 2024",course:"NYU Steinhardt · summer research with Professor Thomas Gold",role:"Project leader and research assistant, with Kenzi Yang",tools:"Interviews, literature and survey-data review, competitive analysis",fact:["2024","research acknowledged in Social Entrepreneurship Review"],img:"shots/gold-article.jpg",link:"https://doi.org/10.15678/SER.2024.2.07",linkLabel:"Read the article",
+ lede:"I spent the summer of 2024 researching for a published article on where U.S. higher education goes next. I led the project, ran student interviews and pulled together survey data from more than ten countries.",
+ s:[["Context","American confidence in higher education fell from 57 percent in 2015 to 36 percent in 2023 (Gallup), while AI and globalization were changing the job market. Professor Gold was writing about entrepreneurial and experiential learning as a response, and he needed research support. The article went on to study two of his courses, Education and Social Entrepreneurship and Education Consulting. I took both."],
+ ["Questions",["How do incoming first-year students think about careers, majors and internships, and where do they find information?","What do international students struggle with, and what do those already in the U.S. wish they had known before arriving?","What bridge programs and career support do universities and private providers offer international students?","How do young people in the U.S., Asia and Europe, employers and the public see higher education, and how interested are students in entrepreneurship?"]],
+ ["What I did",["I led the project. After each meeting with Professor Gold, I broke his questions into research tasks and split them with my teammate.","I reviewed survey data and literature from Gallup, Pew, UCLA HERI's freshman survey, GUESSS (more than 260,000 students in 58 countries), GEM, AAC&amp;U's employer survey, World Education Services, UNESCO and others, plus a reading list of about 20 sources.","I designed the interview protocol and ran two rounds. The first was with Chinese students and parents about to leave for U.S. universities, and the second with students one to two years into their degrees.","I compared Handshake with LinkedIn and built a matrix of five job platforms showing how well each serves international students. I also catalogued bridge programs and career services at a dozen universities and providers.","I reviewed Rossi, Lipsey and Freeman's <i>Evaluation: A Systematic Approach</i> chapter by chapter to help decide whether to adopt it for teaching."]],
+ ["Finding","Students preparing to leave worried about safety, fitting in and following lectures. They got nearly all their information from university websites, older students and Xiaohongshu. Students already here named different problems, like group projects, class participation, applying early for internships through networking and writing U.S.-style résumés. They had plenty of information. What they lacked was knowing what to ask. That became our presentation on international students' concerns and solutions, and it matched my own first year at NYU."],
+ ["Outputs",["A research report, <i>Perceptions of Higher Education</i> (about 4,500 words)","Four research presentations","A job-platform competitive matrix and a list of international-student bridge programs","A book review with summaries of all 11 chapters"]],
+ ["Publication",["Gold, T. (2024). American higher education at the crossroads: Between liberal arts and entrepreneurial education. <i>Social Entrepreneurship Review</i>, 2, 107–124. <a class=\"ul\" href=\"https://doi.org/10.15678/SER.2024.2.07\" target=\"_blank\" rel=\"noopener\">doi.org/10.15678/SER.2024.2.07</a>","The article's acknowledgment, page 123.<img class=\"photo\" src=\"shots/gold-ack.jpg\" alt=\"Acknowledgements and Financial Disclosure: I would like to thank Jessie Yu and Kenzi Yang for their research during summer 2024 that supported part of this analysis.\" style=\"display:block;width:100%;margin-top:12px;border:1px solid var(--line);background:#fff\" loading=\"lazy\">"]],
+ ["What followed",["In fall 2024, I used the evaluation reading in Professor Gold's Education Consulting course to build a logic model for an NYU Stern Berkley Center program evaluation.","Since May 2026, I have been a research assistant on his book on education entrepreneurship and EdTech. I fact-check claims, format Chicago and APA citations and draft new passages where the manuscript needs more research.","In July 2026 he interviewed me for the book and asked to quote me in its section on what international students reveal."]],
+ ["Reflection","I have now worked with Professor Gold four times, first as a researcher and later as someone he interviewed. That summer taught me that the most useful finding is often the question people did not know to ask. <a class=\"ul\" href=\"projects/writing/perceptions-report.html\" target=\"_blank\" rel=\"noopener\">Read the research report</a>"]],
+ plates:[["shots/sr2-1.jpg","Presentation on international students' concerns and solutions"],["shots/sr2-3.jpg","Market scan of job platforms for international students"],["shots/sr2-5.jpg","Challenges, from survey research"]]},
+dongming:{t:"Dongming Community Archive",cat:"Bilingual digital archive with a community partner",y:"Spring 2025",course:"NYU Shanghai · Urban Geography",role:"Translator and archive builder, with Christopher Chen and Isadora Fleming",tools:"Translation, Squarespace, how-to documentation",img:"shots/dongming-01.jpg",
+ lede:"With the Dongming community center in Pudong, we translated decades of residents' newsletters and anniversary books into English. Then we built a bilingual archive that the staff can keep adding to themselves.",
+ s:[["Context","Dongming's newsletters hold the voices of residents, from retired boatmen and small-business founders to neighbors organizing a 60-table New Year's Eve dinner. They existed only on paper and only in Chinese, so they were hard to search and closed to the area's international residents and researchers."],
+ ["What we did",["We translated 2 flagship publications, 4 anniversary anthologies (the 1st, 3rd, 5th and 15th) and 8 community stories, about 50,000 words in all.","We built the archive as bilingual pages on Squarespace, after testing Wix as an alternative.","We planned it in stages. First came research and a field visit to collect newsletters and ask residents what mattered. Then came digitization, translation review and launch."]],
+ ["Learning design","The part that lasts is the <a class=\"ul\" href=\"projects/writing/dongming-method.html\" target=\"_blank\" rel=\"noopener\">method guide</a>. It gives step-by-step instructions in both languages, so staff with no technical background can translate and publish new issues on their own. The archive only stays alive if the people who own it can keep it going."],
+ ["Challenges",["Language was the first challenge. Machine translation gave us drafts, and we reviewed every one by hand together.","On the technical side, we tested more than one archive platform before choosing.","For historical accuracy, we cross-checked sources and asked residents about events."]],
+ ["Reflection","My first visit overturned my assumption that strong community centers belong to other countries. Reading Lefebvre on the right to the city alongside the project, I came to see the newsletters as something residents write together, and the archive as theirs. <a class=\"ul\" href=\"projects/writing/dongming-1.html\" target=\"_blank\" rel=\"noopener\">First reflection</a> · <a class=\"ul\" href=\"projects/writing/dongming-2.html\" target=\"_blank\" rel=\"noopener\">Second reflection</a>"]],
+ plates:[["shots/dongming-06.jpg","Objectives, from digitizing and translating to designing the archive"],["shots/dongming-09.jpg","The digitization and archive process"],["shots/dongming-17.jpg","Challenges and solutions"]]},
+qual:{t:"Reading with AI: How Chinese International Students Describe Their Focus",cat:"Qualitative research",y:"Fall 2026 · in progress",course:"Thinking Qualitatively (TCHL-UE 30), Professor Tiffany Martínez",role:"Sole researcher, from the question to observation, interviews and coding",tools:"Participant observation, semi-structured interviews, open coding",fact:["2","meanings of focus from my first interviews, how long students stay with a reading and what they pay attention to"],
+ lede:"A semester-long qualitative study of the question I want to pursue in graduate school. I asked it of the students closest to it, Chinese international undergraduates reading English course texts with AI one click away.",
+ s:[["Question","How do Chinese international undergraduate students at NYU perceive the role of AI tools in their focus when reading English course materials?"],
+ ["Why this question","More than half of the 101 university students Corbin et al. (2024) surveyed used generative AI for course readings, and international students used it more. Gerlich (2025) links frequent AI use to more cognitive offloading and weaker critical thinking. But most research on AI in higher education is about plagiarism and policy, and most of it is quantitative. How students themselves experience their focus is mostly missing. I draw on cognitive offloading and on desirable difficulty (Bjork & Bjork, 2011), the idea that some effort in reading may be what makes it stick."],
+ ["Positionality",["I am an insider. I use AI to summarize my readings, and I have felt it get harder to stay with long texts. That helps students talk to me honestly. It is also my biggest bias, because I already believe AI affects focus. I wrote that down before collecting any data so I could check myself against it.","<a class=\"ln\" href=\"#\" data-open=\"projects/writing/positionality.html\" data-title=\"Positionality Statement\">Read the full statement</a>"]],
+ ["Method",["I spent one hour on the seventh floor of Bobst Library, reading for my own class among about ten Chinese international students and noting what was on their screens and how often they switched.","I ran semi-structured interviews of about ten minutes each, recorded with consent and using pseudonyms only. Two are complete so far.","I grouped open codes into five categories. They are language and reading difficulty, AI use strategies, focus and distraction, perceptions of AI, and time and course demands."]],
+ ["What observation changed","Almost no one stayed on one task for long. AI worked like a second screen, open next to chat apps, email and phones. My own notes mattered most. I got through 20 of 50 pages in an hour, then read an AI summary that covered more than I had understood, and after that I didn't want to keep reading. That moved my question away from distraction and toward something harder, whether students still see value in reading on their own."],
+ ["Revising the protocol",["My first interview showed my own influence. I mentioned AI before the participant did, and some questions offered answers or asked yes or no. I rewrote them as open questions.","<b>Before</b> \"Do you use AI when you read? Like looking up words, translating, getting a summary?\" <b>After</b> \"When do you usually open an AI tool while you're reading? What do you use it for?\"","<b>Before</b> \"Can you think of the last time you did a reading for class? How did it go?\" <b>After</b> \"Tell me about the last time you sat down to do an English reading for one of your classes. Walk me through it from start to finish.\"","<b>Before</b> \"Have you ever read the AI summary before you finished the reading?\" <b>After</b> \"Tell me about a time you read an AI summary or translation of a reading. What was it like to go back to the original text after that?\""]],
+ ["Early themes",["Neither participant saw AI as a threat to their focus. Both described it as what helps them concentrate, mostly by getting past language barriers and saving time.","They used it very differently. One starts from an AI summary, and the other translates the text and still reads every page. AI use isn't simply lazy or not. It depends on how students build it into their reading.","Both ended up paying most attention to what the AI had picked out. So I now think focus has two meanings. One is how long students stay with a reading, and the other is what they focus on. AI seems to help with the first and may quietly narrow the second."]],
+ ["Next","The final presentation is in December 2026. I want to carry two questions further. Do students remember a reading weeks later when they start from an AI summary? And would a think-aloud while reading show what AI does to attention without students noticing it?"],
+ ["Reflection","I started out assuming AI helps in the short term and hurts in the long run. The second interview challenged that. It is the same problem the Meaningful Learning Planner is built around, help that comes after effort. This time I heard it from students instead of assuming it."]],
+ plates:[]},
+integration:{t:"Assessing NYU's Support for Chinese International Students' Integration",cat:"Survey research and data visualization",y:"Fall 2023",course:"Presenting and Visualizing Education Data (EDST 1601), Dr. Ying Lu · final project",role:"Sole researcher for survey design, analysis and visualization",tools:"Google Forms, Google Sheets pivot tables, charts",img:"shots/intg-14.jpg",
+ lede:"This was my first research project, in my first semester. I surveyed 33 Chinese international students to see whether NYU's support, such as orientation, the Writing Center, the health center and student groups, actually reached them.",
+ s:[["Question","NYU hosts more international students than any other U.S. university, and China sends the most. Were the resources built for them working, and did new and continuing students experience them differently?"],
+ ["Method",["I built a Google Form and collected 33 responses, 16 from continuing students and 17 from new ones.","I split each question by group, so first-semester students could be compared with students who had been here longer.","I added public data on international enrollment, regions of origin and the growth in Chinese students since 2014."]],
+ ["Findings",["Among new students, getting good grades and writing essays drew the most \"difficult\" ratings.","Just over half of respondents (51.5%) had only heard of the Writing Center and did not know how it works.","Social circles stayed mostly within other Chinese international students, though students living in dorms reported wider ones.","Many students in both groups belonged to no student organization."]],
+ ["Recommendations",["A fuller first-year orientation that explains each student group and resource, not only lists them.","Training and outreach so students know how the Writing Center and Student Health Center work.","Support designed for the different needs of new and continuing students."]],
+ ["Limitations","Thirty-three responses, from one group of international students at one university, is a starting point rather than a verdict. I said so in the presentation."],
+ ["Reflection","The question I asked here, whether help that exists actually reaches the students it was built for, is the one I came back to in the Gold research, at Brooklyn International and on ri2l.org."]],
+ plates:[["shots/intg-01.jpg","Title slide"],["shots/intg-24.jpg","Social circles of existing and new students"],["shots/intg-28.jpg","Membership in student groups"],["shots/intg-32.jpg","Conclusion and recommendations"]]},
+consulting:{t:"Measuring Entrepreneurial Success Beyond Funding",cat:"Education consulting for a university center",y:"Fall 2024",course:"Education Consulting (EDST-UE 1505), Professor Thomas Gold · for the NYU Stern Berkley Center for Entrepreneurship",role:"Team of four (Dream Builders). I led the UC Berkeley benchmark and co-built the logic model",tools:"Client interview, benchmarking, logic model, evaluation framework",img:"shots/cons-12.jpg",
+ lede:"The Berkley Center counted success in funding raised and companies launched, and lost track of founders after graduation. We helped it define success more broadly and plan how to measure it.",
+ s:[["Problem of practice",["The center had no system to follow entrepreneurs after graduation.","Its financial measures of success overlooked non-tech ventures, social impact and community engagement."]],
+ ["Method",["A client interview to clarify goals and gaps.","A benchmark of entrepreneurship centers at Harvard, UC Berkeley, Stanford, Penn, Babson and MIT. I researched UC Berkeley.","A logic model mapping the center's inputs, activities, outputs and short-, mid- and long-term outcomes."]],
+ ["Recommendations",["Develop new metrics for community impact, venture scalability, global reach and participant satisfaction.","Collect data through an integrated dashboard and periodic reporting.","Diversify support toward ventures that address social challenges.","Increase engagement through alumni stories and mentoring."]],
+ ["Evaluation framework","A tiered plan that looks for feedback loops in years one to three, alumni contributions and scalable ventures in years three to five, and wider social and economic impact after that. We also drafted survey questions so the center could start collecting data."],
+ ["Limitations","Few stakeholders interviewed, a comparison limited to public information, and metrics not yet tested."],
+ ["Reflection","The evaluation textbook I reviewed for Professor Gold that summer became a working tool here. It was my first logic model, and the start of seeing evaluation as part of design."]],
+ plates:[["shots/cons-18.jpg","Key recommendations"],["shots/cons-20.jpg","The proposed evaluation framework"]]},
+planner:{t:"Meaningful Learning Planner",cat:"Learning tool prototype",y:"Spring 2026, version two December 2026",course:"Learning and the Meaning of Life (PHED-UE 10) · final project, then independent development",role:"Sole researcher, designer and developer",tools:"HTML, CSS, JavaScript, localStorage, event logging",img:"shots/mlp-v2.jpg",live:"projects/mlp-v2/index.html",v1:"projects/mlp/index.html",
+ lede:"A study planner that asks whether learning changed how a student thinks, not only whether the work was submitted.",
+ s:[["Challenge","University systems track deadlines and grades. Students receive little support for the parts of learning that make it meaningful, like setting a goal, engaging during class and reflecting afterward."],
+ ["Framework","I mapped four conditions for meaningful learning (clear goals, active engagement, reflection and a supportive environment) onto the moments before, during and after a class."],
+ ["Approach",["<b>Before class</b>, students set a learning goal and generate a reading quiz or discussion questions.","<b>During class</b>, they take notes, track questions asked and answered, rate their focus and check off habits such as avoiding multitasking.","<b>After class</b>, they record what they learned and what is still unclear, then break the next assignment into one small first step."]],
+ ["Decisions",["The answer guide stays hidden until the student opens it, so students practice recalling an answer before they see it. Generated help gives structure and never a finished answer.","Progress is not a grade. The dashboard weighs goals, notes, reflections, participation and focus.","The guide uses templates on purpose. The learning structure has to work before a language model is added."]],
+ ["Version two",["The points dashboard and confetti from version one are gone, because extrinsic rewards felt wrong in a tool about meaning. The history page now reports three signals, which are the share of guides opened after an attempt, average focus and how often reflections are completed.","Each question has its own answer space, so attempts are recorded instead of assumed. Students can still open a guide before writing, and the tool labels it when they do.","Whatever is still unclear at the end of a session becomes the first recall question of the next one.","A Study view explains what is recorded, takes a participant code and exports an anonymous event log as a CSV file. Note and reflection text never leave the browser.","Version 2.1 adds backup and restore, a session history that opens to the full record, consent before any export and a clear warning when the browser cannot save, as in private browsing."]],
+ ["Grounding",["<b>Self-regulated learning.</b> Zimmerman (2002) describes forethought, performance and self-reflection, which map directly onto before, during and after.","<b>Retrieval practice.</b> Roediger &amp; Karpicke (2006) found that trying to recall before checking strengthens retention. That is why the guide is hidden.","<b>Desirable difficulties.</b> Bjork (1994) showed that effort that slows performance in the moment can improve learning. The tool keeps that effort in place."]],
+ ["Evaluation plan",["The instrument is built into version two. The pilot has not been run yet.","The plan is five to eight students in one course over three weeks.","I will measure how often students attempt a quiz before opening the guide, their self-rated focus in each session, and what they say in a ten-minute exit interview.","In a second phase, a language-model guide will replace the template, to test whether AI help shortens the time students spend trying on their own. That is the attention question at the center of my proposed graduate research."]]],
+ plates:[["shots/mlp-v2.jpg","Version two, with an attempt recorded before the guide was opened","projects/mlp-v2/index.html"],["shots/mlp-quiz.jpg","Version one, a reading quiz with a hidden answer guide"],["shots/mlp-dash.jpg","Version one, the engagement dashboard"]]},
+abstraction:{t:"From Abstraction to Understanding",cat:"Interactive learning experience",y:"2026",course:"Drawing on the Web, NYU · final project",role:"Sole designer and developer",tools:"Canvas 2D, Web Audio API, JavaScript",img:"shots/abstraction-v2.jpg",live:"projects/abstraction-v2/index.html",v1:"projects/abstraction/index.html",
+ lede:"An interactive work that renders constructivist learning theory as three stages a visitor can see, hear and steer.",
+ s:[["Challenge","Learning theory is almost always explained in writing. I wanted visitors to feel the progression constructivism describes, from scattered information to connected understanding, through their own actions."],
+ ["Approach",["Every stage runs on the same inputs, which are a randomized system, the visitor's pointer and live audio analysis. What changes is the visitor's relationship to it.","In the first stage, Confusion, ninety mathematical symbols spin and drift. The pointer pushes them away and loudness adds jitter, so nothing holds still long enough to read.","In Connection, seventy points wander and link when they come within about 120 pixels. The pointer now attracts them, and louder music stretches each connection.","In Flow, three sine waves move together while particles ride the current. The pointer bends the waves instead of fighting them."]],
+ ["Outcome","I designed and coded the three-stage browser experience from scratch. The argument lives in the shift from resisting the system to guiding it."],
+ ["Version two",["The three pages became one canvas. The states cross-fade, and the music crossfades with them through a single audio graph.","The evaluation is built in. Before each state is named, the visitor offers one word for it. The closing screen sets those words beside the designed states, and the responses can be exported for analysis.","Graph fragments that used to be redrawn at random every frame, a flicker risk, now drift. Reduced-motion settings slow the system and remove jitter, and sound can be turned off.","Version 2.1 pauses when its tab is hidden, limits particle counts on very large screens and keeps running silently if the music cannot load."]],
+ ["Grounding",["<b>Constructivism.</b> Piaget held that understanding is built through action on the world. Here, meaning appears only as the visitor acts.","<b>Constructionism.</b> Papert (1980) argued in <i>Mindstorms</i> that learning is strongest when people make something they can share.","<b>Flow.</b> The final stage aims at the balance of challenge and control that Csikszentmihalyi (1990) describes."]],
+ ["Evaluation plan","The instrument is built into version two but has not been run with participants yet. Visitors name each state before they see its label, and short think-aloud sessions follow. If participants name confusion, connection and flow without prompting, the piece carries the theory. Any stage they do not name gets redesigned first."]],
+ plates:[["shots/confusion.jpg","Confusion","projects/abstraction/confusion.html"],["shots/connection.jpg","Connection","projects/abstraction/connection.html"],["shots/flow.jpg","Flow","projects/abstraction/flow.html"]]},
+sfhs:{t:"Search For High School",cat:"Bilingual school database",y:"2024 – present",course:"Co-founded venture",role:"Co-founder, leading a team of thirteen",tools:"Database design, data rules, AI-assisted updates, onboarding",img:"shots/sfhs.jpg",link:"https://searchforhighschools.com/",
+ lede:"A bilingual, data-driven platform that helps international students and their families find U.S. high schools that fit their academic and personal goals, backed by a searchable database of more than 1,500 schools.",
+ s:[["Role",["Co-founded the platform and leads a team of thirteen.","Supervises website development, marketing and outreach, coordinating designers and content creators.","Led a four-person, AI-assisted data update governed by defined data rules.","Wrote the onboarding guide that trains new teammates in the data standards and the source behind every figure.","Develops bilingual content so families can compare schools in their own language."]],
+ ["Organization","Search For High School is incorporated in New York as a nonprofit, Search For High School, Inc. I sit on its three-person founding board as director and secretary. At our first board meeting we adopted bylaws and a conflict-of-interest policy and authorized the next filings."],
+ ["Reaching families","A campus-visit video series covers twelve universities so far, from NYU and MIT to Rice and UC Berkeley, plus a high school, with about 2,400 followers across Douyin and Xiaohongshu."],
+ ["Reflection","Families plan a child's education from our data, so I learned that every field needs a source and a rule for how it is checked."]],plates:[["shots/sfhs.jpg","searchforhighschools.com"],["shots/sfhs-logo.jpg","SFHS visual identity"]]},
+calec:{t:"CALEC · ri2l.org",cat:"Multilingual platform content",y:"May 2026 – present",course:"Center for the Advancement of Languages, Education, and Communities",role:"Web Content Team intern",tools:"Content design, Figma, HTML/CSS, Claude Code, translation",img:"shots/ri2l.jpg",link:"https://ri2l.org/help",
+ lede:"Content design for ri2l.org, a free multilingual e-book platform for schools and families in low-income districts.",
+ s:[["Role",["Rebuilt the platform FAQ into step-by-step self-service guides for five user groups, from school owners and admins to teachers, students and families.","Leads the ongoing calec.org redesign (navigation, buttons, layout, visual style) and contributes to calec.fr, following a copy-approval workflow before pages go live.","Translated children's books and web content into Chinese so Mandarin-speaking families can use the platform.","Redesigning New York in French (newyorkinfrench.net), CALEC's bilingual community site for French speakers in the New York area, founded in 2009. The new version is in a test run before launch, and in November the team presented a funding request for its next phase. A decision is expected soon.","Added a giving-platforms section to calec.org's Support page listing Benevity, Candid and Blackbaud YourCause, each linking to CALEC's profile, so donors whose employers match gifts can find it.","Summarized CALEC France's market research into recommendations for calec.fr. The site has to present CALEC as an association rather than a seller, follow French school-data and accessibility rules, and speak to four personas, from bilingual-minded parents in Paris to heritage-language families."]],
+ ["Bilingual fair","At the bilingual fair at Villa Albertine in December 2026, I worked CALEC's book table. I asked families which languages they use at home so I could recommend the right books, and introduced ri2l.org's read-aloud and free trial to those who hesitated. We sold more than thirty of CALEC's bilingual books, most of them in French. Madison's workshop gave me a new understanding of bilingual education and of what bilingual families need, which means a lot to me as an Education Studies student."],
+ ["Reflection","The same answer has to reach a parent, a teacher and a district in different words."]],
+ plates:[["shots/ri2l.jpg","ri2l.org"],["shots/ri2l-faq.jpg","The FAQ, organized by who is asking"],["shots/nyif.jpg","New York in French"],["shots/calec-table.jpg","Bilingual fair at Villa Albertine, December 2026"]]},
+itclass:{t:"Integrating IT in the Classroom",cat:"Teacher resource in four iterations",y:"Fall 2025, version four December 2026",course:"Intro to Web Design and Computer Principles (CSCI-UA 4)",role:"Sole writer, designer and developer",tools:"CSS Grid, responsive images, media, DOM events, print styles",img:"shots/itclass-v4.jpg",live:"projects/itclass-v4/index.html",v1:"projects/itclass-v3/index.html",
+ lede:"A guide for future teachers that I rebuilt three times in one semester and then turned into a planning tool. The message stayed the same throughout. Plan the learning first, then choose the tool.",
+ s:[["Challenge","New teachers are often handed technology before being shown how it should support learning. The goal was a short resource that puts the teaching goal first."],
+ ["Iterations",["<b>Version one</b> set up the structure, a grid layout with a sidebar of quick terms (LMS, UDL, formative check) that keeps key vocabulary one glance away.","<b>Version two</b> focused on access, with breakpoints at 600 and 850 pixels, responsive images, a video, an audio interview with a teacher and a form where teachers can suggest tools.","<b>Version three</b> added interaction. Each strategy and tool reveals why it supports learning, and a daily education fact changes by weekday.","<b>Version four</b> turned the guide into a goal-first planner. A teacher chooses what students should be able to do and describes the class. The tool then returns a one-page plan with a strategy, a tool, a check and the research behind each, adapted for multilingual learners, limited devices, absences, connectivity and age. Plans carry the lesson name, subject and grade, copy as plain text into a lesson-plan document, print on one page and survive a reload."]],
+ ["Grounding",["<b>TPACK.</b> Mishra &amp; Koehler (2006) argue that technology choices should follow from content and pedagogy. That is the organizing principle of the guide.","<b>Universal Design for Learning.</b> CAST (2018) calls for multiple means of representation, which shaped the version-two media and the glossary that stays on screen.","<b>Formative assessment and segmenting.</b> Black &amp; Wiliam (1998) and Mayer (2009) ground two of the version-four plans."]],
+ ["Reflection","Three passes on one project showed me what iteration is worth, so I planned later projects for revision from the start."]],
+ plates:[["shots/itclass-v1.jpg","Version one","projects/itclass-v1/index.html"],["shots/itclass-v2.jpg","Version two","projects/itclass-v2/strategies.html"],["shots/itclass-v3.jpg","Version three","projects/itclass-v3/resources.html"],["shots/itclass-v4.jpg","Version four, a plan for formative checks","projects/itclass-v4/index.html"]]},
+memory:{t:"Memory Matching Madness",cat:"Practice game, rebuilt as bilingual vocabulary practice",y:"Fall 2026, version two December 2026",course:"Web Development and Programming (CSCI-UA 61) · Assignment 5",role:"Sole developer",tools:"JavaScript, DOM, localStorage, audio, ARIA",img:"shots/memory.jpg",live:"projects/memory-v2/index.html",v1:"projects/memory/index.html",
+ lede:"A memory game I wrote from scratch and then rebuilt as bilingual vocabulary practice. Matches cross from picture to English to 中文, and missed pairs come back for review.",
+ s:[["Principles",["Learners choose from three board sizes, and the game remembers the last one.","Every match or miss gets a sound, and a one-second pause lets a wrong pair be studied before it flips back.","Progress stays visible through a best time for each level and a validated top-three leaderboard."]],
+ ["Grounding",["<b>Feedback.</b> Hattie &amp; Timperley (2007) found feedback most useful when it is immediate and tied to the task, which is why the game pauses after a miss."]],
+ ["Engineering","I wrote the Fisher–Yates shuffle, card-state logic, timers, screen flow and form validation by hand. The food icons are Twemoji (CC BY 4.0)."],
+ ["Version two",["Identical pictures became pairs across forms, so a picture matches its English or Chinese word, or English matches Chinese, with optional pinyin.","Every missed pair is listed at the end of a round, and a review round deals only those words.","Cards are buttons with spoken labels, arrow keys move across the grid, matches are announced and sound can be muted.","Version 2.1 offers three decks. One is food with pictures, one is school vocabulary for newcomer students, and the third is any list a teacher pastes in, in any two languages, checked line by line. The board refits when a phone rotates, and the timer pauses when the tab is hidden."]]],
+ plates:[["shots/memory-v2.jpg","Version two, English and Chinese with a missed pair","projects/memory-v2/index.html"],["shots/memory-start.jpg","Version one, start screen","projects/memory/index.html"],["shots/memory.jpg","Version one, mid-game"]]},
+studio:{t:"Creative Coding Studies",cat:"Seven browser pieces",y:"2026",course:"Drawing on the Web, NYU",role:"Sole designer and developer",tools:"Canvas, Web Audio API, CSS 3D, SVG, video",img:"shots/sunset.jpg",live:"projects/studio-v2/index.html",
+ lede:"Seven short studies in drawing with code, each isolating one technique later combined in the final project.",
+ s:[["Pieces",["<b>Sunset Sky.</b> A generative evening, its palette sampled from an original photograph of a Jersey City street.","<b>Ocean Remix.</b> A layered scene that listens to the music, with bass, mids and treble driving pulse, glow and hue.","<b>Solar System.</b> Eight orbits in pure CSS 3D that tilt on hover.","<b>Ocean, Layered.</b> Video, a grid collage and blend modes, with a different sea in dark mode. Fish photographs are found images used for class.","<b>Ocean Pair.</b> Waves drawn from sums of sines, and video redrawn pixel by pixel as points of light.","<b>Sky Clock.</b> The pointer, or the scroll, sets the time of day.","<b>Butter Bakery.</b> Five icons drawn by hand in Inkscape and packed into one SVG sprite."]],
+ ["Version two","I presented the seven assignments as one exhibition. Each study loads only when started and carries notes on its technique, what it taught me and what it added to the final project. There are previous and next controls, arrow-key navigation and a label on every piece that plays sound."],
+ ["Reflection","Each study isolated one technique. The final project combined them in service of an idea about learning."]],
+ plates:[["projects/sunset/sunset.jpg","Source photograph, Jersey City"],["shots/sunset.jpg","Sunset Sky","projects/sunset/index.html"],["shots/oceanremix.jpg","Ocean Remix","projects/oceanremix/index.html"],["shots/solar.jpg","Solar System","projects/solar/index.html"],["shots/oceanpair.jpg","Ocean Pair","projects/oceanpair/index.html"],["shots/skyclock.jpg","Sky Clock","projects/skyclock/pointer.html"]]},
+satbrief:{t:"Test-Optional Admissions",cat:"Policy brief as a website",y:"Fall 2025",course:"Education Policy Analysis, rebuilt for Intro to Web Design",role:"Sole author and developer",tools:"HTML, CSS",img:"shots/satbrief.jpg",link:"https://jesssieyu.github.io/JessieYu.github.io/",
+ lede:"A policy brief on test-optional admissions, rebuilt as a website so readers can move between the evidence, the trade-offs and the equity questions.",
+ s:[["Argument","Test-optional policies can expand access, but they do not automatically remove inequality. The site walks through the background, who is affected and why equity remains the central question."],["Reflection","Turning a paper into an interface required deciding what a reader needs first, which is as much a design question as a writing one."]],plates:[]},
+teahouse:{t:"Jessie's Tea House",cat:"Cart and checkout",y:"Fall 2026",course:"Web Development and Programming (CSCI-UA 61) · Assignment 6",role:"Sole developer",tools:"JavaScript, PHP",img:"shots/teahouse.jpg",
+ lede:"A bilingual tea shop (让全世界都享受中国茶) with a live cart, a validated checkout and a server-generated receipt.",
+ s:[["Engineering",["The live cart offers size, sugar and ice options for each drink and quantity limits, and it recalculates the subtotal, sales tax and delivery fee on every change.","Each form field explains its error and shows an example of the correct format.","On the server, PHP builds the receipt, escapes every input, masks the card number to its last four digits and logs the order."]],
+ ["Note","Shown as a still image, because a public page with a card-number field could be mistaken for a real checkout."]],plates:[]}
+};
+const SEL=["qual","review","planner","abstraction","gold"],MORE=["sfhs","calec","consulting","integration","dongming","itclass","memory","studio","satbrief","teahouse"],ORDER=[...SEL,...MORE];
+const K={teach:"Teaching",research:"Research",build:"Design & build",lead:"Leadership",story:"Formation"};
+const T=[
+ {id:"next",o:202612,yr:2026,k:"story",d:"December 2026",t:"Toward graduate study in learning design",org:"B.A. Education Studies, NYU Steinhardt, expected May 2027 · minor in Web Programming and Applications",
+  sum:"My research interest is how technology can keep learners' attention on understanding. I am especially interested in how AI assistance affects sustained attention and how to design for multilingual learners.",go:[["#cv","Curriculum vitae"],["#contact","Contact"]]},
+ {id:"v2",o:202612,yr:2026,k:"build",d:"December 2026",t:"Second versions of course projects",org:"Independent development",
+  sum:"I developed four course projects past their assignments into tools ready for real use. The planner became a pilot instrument, the abstraction piece got a built-in evaluation, the memory game became bilingual vocabulary practice and the teacher guide became a planning tool. I checked each one on a phone, from the keyboard and with browser storage blocked.",
+  learn:"An assignment ends at the deadline. A design is not finished until learners have used it.",work:["planner","abstraction","memory","itclass"]},
+ {id:"cs61",o:202609,yr:2026,k:"build",d:"Fall 2026",t:"Web Development and Programming",org:"NYU · CSCI-UA 61",
+  sum:"I wrote two complete programs from scratch, a practice game that saves progress and a bilingual shop with a validated checkout and a server-side receipt.",work:["memory","teahouse"]},
+ {id:"calec",o:202605,yr:2026,k:"build",d:"May 2026 – present",t:"CALEC · ri2l.org",org:"Web Content Team intern",
+  sum:"Content for a free multilingual e-book platform serving low-income school districts.",did:["FAQ rebuilt as self-service guides for five user groups","Redesigning New York in French, now in a test run","Giving-platforms section on calec.org","Book table at the bilingual fair, Villa Albertine"],
+  learn:"The same answer has to reach a parent, a teacher and a district in different words.",work:["calec"],go:[["https://ri2l.org/help","Visit ri2l.org"]]},
+ {id:"goldbook",o:202605,yr:2026,k:"research",d:"May 2026 – present",t:"Book manuscript on education entrepreneurship and EdTech",org:"Research assistant to Professor Thomas Gold",
+  sum:"Fact-check statistics and claims about edtech organizations such as Khan Academy, ClassDojo, Teach For America and Coursera, format Chicago footnotes and APA references across about ten chapters, and research and draft new passages where the manuscript asks for more. Interviewed for the book in July 2026 and asked to be quoted in its section on what international students reveal."},
+ {id:"review",o:202604,yr:2026,k:"research",d:"April 2026 – present",t:"Education Studies Program Review",org:"Research assistant · NYU Steinhardt",
+  sum:"Helped design and run surveys of current students and alumni (about 40 responses), analyzed them and used the data in a proposal to move the degree from a B.A. to a B.S., submitted to the college.",did:["Mainly designed the alumni survey","12 alumni and about 30 current students responded","Worked on all five parts of the proposal with survey evidence"],
+  learn:"Careful evidence from learners can change a whole program, not just a lesson.",work:["review"]},
+ {id:"planner",o:202603,yr:2026,k:"build",d:"Spring 2026",t:"Meaningful Learning Planner",org:"Learning and the Meaning of Life · final project",
+  sum:"A before, during and after study planner built on self-regulated learning, with an answer guide that stays hidden until the student attempts the work. Version two adds the pilot instrument.",
+  learn:"Deciding what the tool should hold back was the hardest design choice.",work:["planner"]},
+ {id:"dotw",o:202602,yr:2026,k:"build",d:"2026",t:"Drawing on the Web",org:"NYU · seven studies and a final project",
+  sum:"Studies in drawing with code, from audio-reactive scenes to CSS 3D, ending in a piece that renders constructivist learning theory as an interactive experience.",
+  learn:"Each study taught one technique, and the final project combined them into an argument about learning.",work:["abstraction","studio"]},
+ {id:"brooklyn",o:202509,yr:2025,k:"teach",d:"September – December 2025",t:"Brooklyn International High School",org:"Teaching assistant · education and ELL support",
+  sum:"Tutored newcomer students from more than 30 countries in math, chemistry and English, guiding them to explain concepts and correct themselves rather than handing over answers.",did:["A student who could solve problems but not yet read them restated each question in her home language first","Coached two Chinese-speaking students to present a math solution in English within one class","Five reflection journals linking observations to about 15 research sources"],
+  learn:"It reversed my own seventh-grade experience. This time I was the one translating, and I saw how often a math problem is really a language problem."},
+ {id:"cs4",o:202508,yr:2025,k:"build",d:"Fall 2025",t:"Intro to Web Design and Computer Principles",org:"NYU · CSCI-UA 4",
+  sum:"My first building course. I rebuilt a teacher resource three times and turned a policy brief into an interactive site.",work:["itclass","satbrief"]},
+ {id:"uniview",o:202506,yr:2025,k:"lead",d:"June – August 2025",t:"Uniview Technologies",org:"Product manager intern · Hangzhou",
+  sum:"Researched the market and products for Uniview's smart security line, analyzed client feedback and sales data to inform product positioning, and turned technical specs into brochures, system diagrams and training materials."},
+ {id:"tq",o:202609,yr:2026,k:"research",d:"September – December 2026",t:"Reading with AI, a qualitative study",org:"Thinking Qualitatively, Professor Tiffany Martínez",
+  sum:"Observed students reading in Bobst Library, interviewed Chinese international undergraduates about AI and focus, revised the protocol after the first interview, and coded the transcripts.",
+  learn:"Focus means both how long students stay with a reading and what they pay attention to.",work:["qual"]},
+ {id:"tcea",o:202601,yr:2026,k:"research",d:"January – February 2026",t:"TCEA 2026 Convention, San Antonio",org:"Funded by the Education Studies Professional Development Award",
+  sum:"A national edtech convention with more than 8,000 attendees. From the exhibit floor I saw AI teaching tools such as MagicSchool and Brisk, LEGO Education's coding kits, Adobe Express, and district hardware and Wi-Fi partnerships.",
+  learn:"Whether a tool is adopted is often decided by budgets, procurement and teacher training before a teacher ever opens it.",pic:"shots/tcea-01.jpg",go:[["projects/writing/pd-reflection.html","Read the reflection"]]},
+ {id:"unidayan",o:202307,yr:2023,k:"lead",d:"July 2023 – present",t:"Unidayan Education",org:"U.S. market research and education partnerships",
+  sum:"Unidayan's hands-on math experiment program for grades 1–6 is used in more than 1,000 schools in China. I translated its core materials, drafted a U.S. launch and university partnership plan, wrote faculty outreach emails, designed a tangram task-card line for Amazon and worked the company's TCEA 2026 booth."},
+ {id:"shanghai",o:202502,yr:2025,k:"story",d:"Spring 2025",t:"NYU Shanghai",org:"Study away semester",
+  sum:"A semester in Shanghai. For Urban Geography I helped build a bilingual archive with the Dongming community center, and in Intro to Computer Science we built a client–server chat system and a handwritten-digit recognizer in Python.",work:["dongming"]},
+ {id:"bnu",o:202512,yr:2025,k:"research",d:"December 2025 – February 2026",t:"Beijing Normal University Technology Group",org:"Education program research intern · Beijing",
+  sum:"Researched teacher professional development and regional education reform, helped design and refine teacher training curricula and instructional evaluation frameworks for technology-enhanced learning, and turned expert discussions on AI and education technology into structured policy reports."},
+ {id:"liberate",o:202510,yr:2025,k:"research",d:"October 2025 – present",t:"LIBERATE Lab",org:"Research assistant to Professor Jasmine N. Hawkins-White · NYU",
+  sum:"Runs Boolean searches across ERIC, JSTOR and ProQuest, applies inclusion and exclusion criteria and extracts data for a systematic review on how Black teachers in the Northeast have navigated race, power and liberation."},
+ {id:"sfhs",o:202409,yr:2024,k:"lead",d:"September 2024 – present",t:"Search For High School",org:"Co-founder, leading a team of thirteen",
+  sum:"A bilingual, data-driven platform that helps international students find U.S. high schools, with a searchable database of more than 1,500 schools.",did:["Co-founded the platform and leads a team of thirteen","Supervises website development, marketing and outreach","Led a four-person, AI-assisted data update with defined data rules","Wrote the onboarding guide to data standards and sources"],
+  learn:"Families plan a child's education from our data, so every field needs a source.",work:["sfhs"],go:[["https://searchforhighschools.com/","Visit the site"]]},
+ {id:"gold",o:202406,yr:2024,k:"research",d:"June – August 2024",t:"Perceptions of Higher Education",org:"Project leader, summer research with Professor Thomas Gold",
+  sum:"Interviews, survey data from more than ten countries and a market scan on career readiness and international students' transitions, for an article later published in Social Entrepreneurship Review. The article acknowledges the research by name.",did:["Two rounds of student and parent interviews","A 4,500-word report and four research presentations","A job-platform matrix and a list of bridge programs","A chapter-by-chapter review of an evaluation textbook"],
+  learn:"Students had plenty of information. What they lacked was knowing what to ask.",work:["gold"],go:[["https://doi.org/10.15678/SER.2024.2.07","Read the article"]]},
+ {id:"consult",o:202409,yr:2024,k:"research",d:"Fall 2024",t:"Education Consulting for the NYU Stern Berkley Center",org:"Four-person team, with Professor Thomas Gold",
+  sum:"Client discovery, a comparison of six university entrepreneurship centers (I led UC Berkeley), a logic model, four recommendations and a tiered evaluation framework.",work:["consulting"]},
+ {id:"integration",o:202311,yr:2023,k:"research",d:"Fall 2023",t:"Chinese international students' integration at NYU",org:"Presenting and Visualizing Education Data · final project",
+  sum:"Surveyed 33 Chinese international students, compared new and continuing students, and visualized where NYU's support did and did not reach them.",
+  learn:"Help that exists is not the same as help that reaches people.",work:["integration"]},
+ {id:"nyu",o:202309,yr:2023,k:"story",d:"Fall 2023",t:"NYU Steinhardt",org:"Education Studies",
+  sum:"Entered Education Studies to study how people learn, then added a web programming minor to build what I was studying."},
+ {id:"testdaily",o:202309,yr:2023,k:"teach",d:"September 2023 – present",t:"Test Daily Education Technology",org:"Teaching assistant and program coordinator · Beijing",
+  sum:"Grade mock exams and homework and teach weekly online Q&A for more than 30 TOEFL classes and over 300 students. Also served as class advisor for a 15-student summer boot camp and kept parents informed throughout.",
+  learn:"Different students asked the same questions every week. Answering them well once, in the course material, helps more learners than answering them one at a time."},
+ {id:"origin",o:201709,yr:2017,k:"story",d:"2017",t:"Chengde to Beijing",org:"Seventh grade, a new international school",
+  sum:"Moved from Chengde to an international school in Beijing. My parents, both teachers, wanted more for me than gaokao drilling. My English was so new that math class was out of reach, but every problem became solvable once it was translated.",
+  learn:"Much of not understanding is a matter of access.",pic:"chengde.jpg"}
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=document.getElementById("view"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let kf="all",newest=true;const OPEN=new Set(["v2"]);
+const imgOf=e=>e.pic||(e.work&&P[e.work[0]].img)||"";
+const TB=Object.fromEntries(T.map(e=>[e.id,e]));
+
+function rowHTML(e){
+ const on=OPEN.has(e.id),im=imgOf(e);
+ const thumbs=(e.work||[]).map(w=>{const p=P[w];return `<a href="#p-${w}">${p.img?`<img class="photo" src="${p.img}" alt="" loading="lazy">`:`<div style="aspect-ratio:4/3;background:var(--stone);display:flex;align-items:flex-end;padding:12px;font:400 40px/1 var(--disp)">${esc(p.fact[0])}</div>`}<span class="ln">${esc(p.t)}</span></a>`}).join("");
+ const lives=(e.work||[]).filter(w=>P[w].live);
+ const go=[...(e.work||[]).map(w=>`<a href="#p-${w}">Case study${e.work.length>1?" · "+esc(P[w].t):""}</a>`),...lives.slice(0,1).map(w=>`<button type="button" data-open="${P[w].live}" data-title="${esc(P[w].t)}">View live</button>`),...(e.go||[]).map(([u,l])=>`<a href="${u}"${u.startsWith("http")?' target="_blank" rel="noopener"':""}>${esc(l)}</a>`)].join("");
+ return `<div class="row" id="t-${e.id}">
+  <button class="rh" type="button" aria-expanded="${on}" aria-controls="d-${e.id}" data-row="${e.id}">
+   <span class="d">${esc(e.d)}</span><div><h3>${esc(e.t)}</h3><span class="org">${esc(e.org)}</span></div><span class="sc k">${K[e.k]}</span><span class="pm" aria-hidden="true"></span>
+  </button>
+  <div class="rd${on?" on":""}" id="d-${e.id}"><div><div class="rdi">
+   <p class="lead">${esc(e.sum)}</p>
+   ${e.did?`<div class="c2"><h4 class="sc">Responsibilities</h4><ul>${e.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   ${e.learn?`<div class="${e.did?"c3":"c2"}"><h4 class="sc">Reflection</h4><blockquote>${esc(e.learn)}</blockquote></div>`:""}
+   ${thumbs?`<div class="thumbs">${thumbs}</div>`:e.pic?`<div class="thumbs"><figure style="margin:0;width:min(420px,100%)"><img class="photo" src="${e.pic}" alt="${esc(e.t)}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%"></figure></div>`:""}
+   ${go?`<div class="go">${go}</div>`:""}
+  </div></div></div></div>`;
+}
+function recordBody(){
+ const list=T.filter(e=>kf==="all"||e.k===kf).sort((a,b)=>newest?b.o-a.o:a.o-b.o);
+ const g=[];list.forEach(e=>{const l=g[g.length-1];if(l&&l.y===e.yr)l.r.push(e);else g.push({y:e.yr,r:[e]})});
+ return g.map(x=>`<section class="yg" aria-label="${x.y}"><div class="yn"><span>${x.y}</span></div><div class="rows">${x.r.map(rowHTML).join("")}</div></section>`).join("");
+}
+function ctl(){
+ const cnt=k=>k==="all"?T.length:T.filter(e=>e.k===k).length;
+ return `${["all",...Object.keys(K)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${kf===k}">${k==="all"?"All":K[k]}<sup>${cnt(k)}</sup></button>`).join("")}<span class="div"></span><button type="button" id="sort" aria-pressed="false">${newest?"Newest first":"Oldest first"}</button>`;
+}
+function record(){
+ return `<section class="wrap rec" id="record"><div class="rec-h"><div><span class="sc" style="display:block;margin-bottom:14px">2017 – 2026</span><h2>The Record</h2></div><div class="ctl" id="ctl" role="group" aria-label="Filter the record">${ctl()}</div></div><div id="rb">${recordBody()}</div></section>`;
+}
+function home(){
+ return `<section class="wrap"><div class="hero">
+  <div><span class="sc" style="display:block;margin-bottom:28px">Learning design &amp; educational technology</span>
+   <h1>Learning research, carried into practice.</h1>
+   <div class="by"><div><span class="sc">Education</span>B.A. Education Studies, NYU Steinhardt, expected May 2027</div><div><span class="sc">Minor</span>Web Programming and Applications</div><div><span class="sc">Languages</span>English, Mandarin</div></div></div>
+  <figure><img class="photo" src="jessie-park.jpg" alt="Jessie (Jiaao) Yu"><figcaption class="sc">Jessie (Jiaao) Yu</figcaption></figure>
+ </div>
+ <div class="brief"><span class="sc">In brief</span><div>
+  <p>I work between the classroom and the screen. I teach English learners, research how programs serve their students and build learning tools by hand.</p>
+  <p>Since 2023 I have supported more than 300 TOEFL students in Beijing, co-founded Search For High School, a nonprofit that helps Chinese families compare more than 1,500 U.S. schools, and helped turn about forty student and alumni survey responses into a curriculum reform proposal. Every project here states my role and the research behind it.</p>
+ </div></div>
+ <div class="rs"><span class="sc">Research direction</span><div class="g">
+  <div><span class="sc">Question</span><h3>How does AI assistance change the attention students give to understanding, and how can help be designed to arrive after effort rather than instead of it?</h3><p>A second strand is reaching multilingual learners and their families without lowering the rigor of what they are offered.</p></div>
+  <div><span class="sc">Approach</span><h3>Design-based research.</h3><p>Build a working tool from learning theory, test it with a small group of learners, revise, and report what changed. Every prototype here is built so it can be tested with learners.</p></div>
+  <div><span class="sc">Evidence to date</span><ul>${SEL.map(id=>`<li><a class="ln" href="#p-${id}">${esc(P[id].t)}</a><span>${esc({qual:"Observation, interviews and coding under way",review:"Learner data into a reform proposal",planner:"Pilot instrument built in version two, study not yet run",abstraction:"Theory as interaction, with evaluation built into version two",gold:"Research acknowledged in a published article"}[id])}</span></li>`).join("")}</ul></div>
+ </div></div></section>
+ ${record()}
+ <section class="wrap"><div class="close"><span class="sc">Correspondence</span><div><h2>For conversations about learning, design and access.</h2><div class="links"><a href="#contact">Contact</a><a href="#cv">Curriculum vitae</a><a href="#work">Work</a><a href="#projects">Projects</a></div></div></div></section>`;
+}
+const X=[
+ {d:"May 2026 – present",o:"CALEC · Center for the Advancement of Languages, Education, and Communities",t:"Web Content Team intern",s:"CALEC gives schools and families in low-income districts free access to ri2l.org, a multilingual e-book platform, and publishes bilingual books and research for families and teachers. My job is making sure every kind of user can find their way, in their own language.",did:["Leading the ongoing calec.org redesign, including navigation, buttons, page layout and visual style","Rebuilt the ri2l.org FAQ into step-by-step guides for five user groups, from school owners and admins to teachers, students and families","Redesigning New York in French, CALEC's bilingual community site for French speakers in New York, which is now in a test run before launch. In November the team presented a funding request for its next phase, and we expect a decision soon","Added a giving-platforms section to calec.org's Support page, with CALEC's profiles on Benevity, Candid and Blackbaud YourCause, so people whose employers match donations can find us","Turned CALEC France's market research into recommendations for calec.fr, covering its legal status as an association, GDPR and school-data rules, and four audience personas","Translated two children's picture books and site content into Chinese for Mandarin-speaking families","Ran the book table at the bilingual fair at Villa Albertine in December 2026. I asked families which languages they use at home, recommended books and introduced ri2l.org. We sold more than thirty of CALEC's bilingual books, most of them in French. Madison's workshop there changed how I understand what bilingual families need."],ph:[["shots/calec-table.jpg","Bilingual fair at Villa Albertine, December 2026"],["shots/nyif.jpg","New York in French, the site I'm redesigning"],["shots/calec-team.jpg","Team appreciation, as CALEC shared it"]],cs:"calec",go:["https://ri2l.org/help","ri2l.org"]},
+ {d:"September 2024 – present",o:"Search For High School",t:"Co-founder · director and secretary of the board",s:"A Chinese-language, data-driven platform that helps international students and their families find U.S. high schools that fit their academic and personal goals. Its searchable database covers more than 1,500 schools, and I lead a team of thirteen.",did:["Incorporated in New York as a nonprofit, Search For High School, Inc. I serve on its three-person founding board as director and secretary. At our first board meeting we adopted bylaws and a conflict-of-interest policy","Supervise website development, marketing and outreach, coordinating designers and content creators","Led a four-person, AI-assisted data update with written data rules, tracked weekly by the database team","Wrote the onboarding guide to data standards and sources for new members","Campus-visit video series for families, covering twelve universities so far, from NYU and MIT to Rice and UC Berkeley, plus a high school","Around 2,400 followers across Douyin and Xiaohongshu"],ph:[["shots/sfhs.jpg","searchforhighschools.com"],["shots/sfhs-logo.jpg","SFHS visual identity"]],cs:"sfhs",go:["https://searchforhighschools.com/","Visit the site"]},
+ {d:"May 2026 – present",o:"Professor Thomas Gold, NYU",t:"Research assistant · book manuscript on education entrepreneurship and EdTech",s:"I fact-check statistics and claims about edtech organizations such as Khan Academy, ClassDojo, Teach For America and Coursera, format Chicago footnotes and APA references across about ten chapters, and research and draft new passages where the manuscript needs them. I was also interviewed for the book. The manuscript is unpublished, so none of it is shown here."},
+ {d:"June – August 2024",o:"Professor Thomas Gold, NYU",t:"Summer research project leader",s:"Led summer research on career readiness and international students for an article on where U.S. higher education goes next. The published article thanks me by name.",did:["Two rounds of interviews with students and parents, plus survey data from more than ten countries","A 4,500-word report and four research presentations"],ph:[["shots/gold-article.jpg","Social Entrepreneurship Review, 2024"]],cs:"gold",go:["https://doi.org/10.15678/SER.2024.2.07","Read the article"]},
+ {d:"April 2026 – present",o:"NYU Steinhardt · Education Studies",t:"Undergraduate research assistant · program review",s:"The program asked how its curriculum should change for a fast-changing field, and went to its own students and graduates for the answer. I helped design and run the surveys, analyzed the responses and helped write the proposal that came out of them.",did:["Mainly designed the alumni survey. The current-student survey asked the same questions from the other side","About 40 responses, from 12 alumni and about 30 current students, with gift cards for participants","Worked with the team on all five parts of a proposal to change the degree from a B.A. to a B.S., with more applied coursework, backing each part with survey data. The proposal was submitted to the college"],cs:"review",go:["projects/writing/survey-alumni.html","Read the alumni survey"],go2:["projects/writing/survey-current.html","Read the current-student survey"]},
+ {d:"October 2025 – present",o:"LIBERATE Lab · NYU",t:"Research assistant · advisor Professor Jasmine N. Hawkins-White",s:"LIBERATE (Learning, Inquiry, and Black Educator Research for Action, Transformation, and Empowerment) is a new lab studying Black teachers and the forces that shape education, and training undergraduates to work as researchers. Our first project is a systematic literature review asking how Black teachers in the Northeast have navigated race, power and liberation, past and present. Most existing research centers on the South.",did:["Wrote and tested Boolean search strings in JSTOR and ERIC and logged each one in the team's shared tracker. My ERIC search on New York and Massachusetts returned the most focused set of sources so far","Screened studies against inclusion and exclusion criteria and extracted data into a shared synthesis sheet","Trained in database filters, Boolean logic and data extraction through the lab's meetings"]},
+ {d:"January 31 – February 4, 2026",o:"TCEA Convention & Exposition · San Antonio",t:"Attendee · funded by the Education Studies Professional Development Award",s:"In March 2026 the Education Studies program selected me for its $500 Professional Development Award, which paid for my registration, flight and hotel. TCEA is a national edtech convention with more than 8,000 attendees and 450 exhibitors. I went booth by booth, from AI teaching tools like MagicSchool and Brisk to LEGO Education's coding kits and Adobe Express, asking how each one actually reaches a classroom.",did:["Research papers judge a tool by its pedagogy and design. On the exhibit floor I saw that cost, district procurement and teacher training often decide its fate before a teacher ever opens it","It changed what I want to study. I now care about how a platform is designed and also about what keeps it working after launch, such as teacher training, translation quality and content updates"],ph:[["shots/tcea-01.jpg","Day one"],["shots/tcea-03.jpg","LEGO Education"],["shots/tcea-04.jpg","Adobe Express for Education"],["shots/tcea-booth.jpg","MagicSchool"]],go:["projects/writing/pd-reflection.html","Read my reflection"]},
+ {d:"December 2025 – February 2026",o:"Beijing Normal University Technology Group · Beijing",t:"Education program research intern",s:"Researched teacher professional development and regional education reform initiatives.",did:["Helped design and refine teacher training curricula and instructional evaluation frameworks, with a focus on digital and technology-enhanced learning","Synthesized qualitative insights from expert discussions on AI and education technology into structured policy reports"]},
+ {d:"September – December 2025",o:"Brooklyn International High School",t:"Teaching assistant · education and ELL support",s:"Tutored newcomer students from more than 30 countries in math, chemistry and English, guiding them to explain and correct their own work instead of handing over answers. I wrote a journal through the semester, linking what I saw to research on immigrant youth and language.",did:["Had a student who could solve problems but not yet read them restate each question in her home language first","Coached two Chinese-speaking students to present a math solution in English within one class"],jr:[["projects/writing/bihs-journal-1.html","Journal 1 · Asking for help"],["projects/writing/bihs-journal-3.html","Journal 3 · When language hides math ability"],["projects/writing/bihs-journal-4.html","Journal 4 · Seeing myself in my student"],["projects/writing/bihs-journal-5.html","Journal 5 · What I assumed, and what I found"]]},
+ {d:"July 2023 – present",o:"Unidayan Education (大衍堂)",t:"U.S. Market Research & Education Partnerships Associate",s:"Unidayan is a Beijing math-education institute whose hands-on math experiment program is used in more than 1,000 schools in China. It pairs the grades 1–6 textbook with more than 400 experiments. Children first work with real objects, like dividing dollars, dimes and pennies, and then turn what they found into the formula. My job is researching the U.S. market and building the partnerships the program needs to work here.",did:["Translated the company's core materials into English and adapted ideas like mathematical modeling for U.S. teachers and the Common Core and NCTM standards","Drafted a U.S. launch and partnership plan with university schools of education as partners for curriculum, research and teacher certification, a free pilot in a few districts first, and the rules a U.S. product has to meet, such as COPPA and toy-safety standards","Wrote outreach emails to professors and university partnership offices proposing joint curriculum work, teacher training and program evaluation","Designed a plan to set the company's tangram kit apart on Amazon in the U.S. with four-panel story task cards for ages 3 to 10 in six themes from numbers and letters to fairy tales and U.S. holidays, each at three levels and ending in a free-creation panel","Consulted three NYU faculty with K–12 teaching backgrounds on how the program would fit U.S. elementary classrooms","Worked the company's exhibitor booth at TCEA 2026"],ph:[["shots/unidayan-booth.jpg","Unidayan's booth at TCEA 2026, San Antonio"]],go:["https://unidayanusa.com/","unidayanusa.com"]},
+ {d:"June – August 2025",o:"Uniview Technologies · Hangzhou",t:"Product manager intern",s:"Uniview makes video-security and AIoT products such as IP cameras, network video recorders and displays. I researched the market and products for its smart security line and turned technical specs into materials customers could understand.",did:["Analyzed client feedback and sales data to inform product positioning and strategy","Reorganized product documents (spec sheets, model categories, use cases) for the camera, recorder and display lines, and helped make new brochures and system diagrams in Illustrator and Photoshop","Prepared customer training and sales materials for the small-business product line","Compiled customer feedback into daily sales reports and meeting minutes, and joined product demos, client visits and marketing events"],go:["https://www.uniview.com/","uniview.com"],go2:["projects/writing/bihs-journal-1.html","What it taught me about asking for help"]},
+ {d:"September 2023 – present",o:"Test Daily Education Technology · Beijing",t:"Teaching assistant and program coordinator · online TOEFL",s:"I support an online TOEFL program across more than 30 classes and over 300 students.",did:["Grade mock exams and homework with detailed scores, grammar and language corrections, and suggestions for revision","Teach a weekly online TA session for Q&A and work closely with the lead teachers to adjust the course based on student feedback and progress","Served as class advisor for a 15-student summer TOEFL boot camp, responsible for their study and daily routine, including vocabulary tests, grading, coaching in all four skills, grammar, memorization practice and classroom discipline","Kept in regular contact with parents about each student's progress and behavior"],ph:[["shots/testdaily-01.jpg","Summer boot camp, in class"],["shots/testdaily-02.jpg","Self-study time"]]},
+ {d:"2023 – 2024",o:"A Place for Kids · Chinatown, New York",t:"Volunteer teaching assistant",s:"Spent Wednesday afternoons with elementary students, helping with dinner, homework, play and gym until parents picked them up at six."}];
+function work(){
+ const im=p=>p.img?`<img class="photo" src="${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<div class="fact">${esc(p.fact[0])}<span>${esc(p.fact[1])}</span></div>`;
+ const lk=(x)=>`${x.cs?`<a class="ln" href="#p-${x.cs}">Case study</a>`:""}${[x.go,x.go2,...(x.jr||[])].filter(Boolean).map(g=>`<a class="ln" href="${g[0]}"${/^http/.test(g[0])?' target="_blank" rel="noopener"':` data-open="${g[0]}" data-title="${esc(g[1])}"`}>${esc(g[1])}</a>`).join("")}`;
+ return `<section class="wrap wi"><span class="sc">Experience</span><h1 style="margin-top:20px">Work</h1><p class="intro">The jobs, research positions and volunteer roles where the work reached real students, families and teachers. Course and independent projects are under <a class="ln" href="#projects">Projects</a>.</p>
+ <div class="xp"><h2 class="xh">Experience</h2>${X.map(x=>`<div class="xi"><span class="sc">${esc(x.d)}</span><div><h3>${esc(x.o)}</h3><span class="o">${esc(x.t)}</span><p>${esc(x.s)}</p>${x.did?`<ul>${x.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}<div class="lk">${lk(x)}</div></div><div class="xph">${(x.ph||[]).map(([src,c])=>`<figure><img class="photo" src="${src}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>
+</section>`;
+}
+function projects(){
+ const im=p=>p.img?`<img class="photo" src="${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<div class="fact">${esc(p.fact[0])}<span>${esc(p.fact[1])}</span></div>`;
+ return `<section class="wrap wi"><span class="sc">Selected projects</span><h1 style="margin-top:20px">Projects</h1><p class="intro">Five case studies in depth, then further projects. Each states its context, role, grounding in research and what remains to be tested.</p>
+ <div class="sel">${SEL.map((id,i)=>{const p=P[id];return `<a class="si${i%2?" r":""}" href="#p-${id}"><div class="im">${im(p)}</div><div class="tx"><span class="sc">0${i+1} · ${esc(p.cat)}</span><h2>${esc(p.t)}</h2><p>${esc(p.lede)}</p><span class="sc">${esc(p.role)}</span><span class="more ln">Read the case study</span></div></a>`}).join("")}</div>
+ <div class="fw"><h2>Further projects</h2>${MORE.map(id=>{const p=P[id];return `<a href="#p-${id}"${p.img?` data-peek="${p.img}"`:""}><h3>${esc(p.t)}</h3><span class="c">${esc(p.cat)}</span><span class="sc y">${esc(p.y)}</span></a>`}).join("")}</div></section>`;
+}
+function writing(){
+ const G=[["AI and learning","The question I want to study in graduate school, which I have followed since 2024. What does AI do to the attention students give to their own thinking?",[
+  ["chatgpt","ChatGPT at Educational Crossroads: Innovation or Intrusion?","Writing Workshop II · research essay","Apr 2024","How schools moved from banning ChatGPT to rethinking it, and why it can be a learning tool if students still do the thinking."],
+  ["ai-curriculum","Incorporating AI in Curriculum","Introduction to US Education · paper","Dec 2024","Argues that schools should teach students how to use AI for learning, critical thinking and writing, rather than ban it."],
+  ["ai-education","AI Education in America","Education Policy Analysis · class-led discussion","Nov 2025","The April 2025 executive order on AI education, read through Kingdon's agenda-setting model, with a role-play I designed for the class."],
+  ["tq-proposal","Reading with AI: Research Question Proposal","Thinking Qualitatively · proposal","Fall 2026","Why Chinese international students' own accounts of reading with AI are missing, and how cognitive offloading and desirable difficulty frame the question."],
+  ["big-three","My Big Three: Attention, Abstraction and Networks","Being Digital · term paper","Dec 2025","Attention and cognitive limits, abstraction and computation, and network power, each applied to students who accept AI's answers without knowing whether they learned."]]],
+ ["Learning and meaning","What makes learning matter to the person doing it. The thinking behind the Meaningful Learning Planner.",[
+  ["manifesto","My Manifesto of Meaningful Learning","Learning and the Meaning of Life · final project","May 2026","Learning should change how a person thinks, acts and understands themselves. Drawing on Haidt and Dewey, I argue that engagement is its first sign."],
+  ["meaning-economy","The Meaning of Education in an Age of Economic Pressure","Learning and the Meaning of Life · textual dialogue","Mar 2026","Nussbaum, Freire and Dewey in conversation with the pressures international students face when choosing what to study."],
+  ["transformation","My Learning Transformation","Learning and the Meaning of Life · final project","May 2026","From an anxious semester without a plan to learning with purpose."]]],
+ ["Policy and equity","Who gets access to good schooling, and what policy does about it.",[
+  ["test-optional","Beyond Test-Optional","Education Policy Analysis · policy brief","Dec 2025","Evaluates whether SAT test-optional admissions widened access, where it fell short, and what would make it fairer."],
+  ["montana","Equity and Accountability in Montana's Education Funding","Education Policy Analysis · policy brief","Oct 2025","Montana's tax-credit scholarships after Espinoza v. Montana Department of Revenue, weighing parental choice against public accountability."],
+  ["funding","Inequities in School Funding","Introduction to US Education · paper","Nov 2024","Racial disparities in per-pupil funding between Black and white students, and what they cost schools."],
+  ["testing-teachers","Impact of Standardized Testing on Teachers' Instruction","Introduction to US Education · paper","Oct 2024","How high-stakes testing turned teachers from knowledge givers into test preparers."],
+  ["racial-capitalism","The Role of Racial Capitalism in U.S. Education","American Dilemmas · critical response","Mar 2024","Racism and capitalism as intertwined systems that reproduce inequality in schooling."],
+  ["china-standardization","The Pitfalls of China's Educational Standardization","Introduction to Global Education · paper","Dec 2023","How exam-centered standardization in China shapes, and limits, the workforce it produces."]]],
+ ["Reflection","Writing that connects practice to research.",[
+  ["bihs-journal-1","Asking for Help","Brooklyn International High School · journal 1","Fall 2025","What an internship taught me about asking for help, and how I wanted to pass that on to newcomer students."],
+  ["bihs-journal-3","When Language Hides Math Ability","Brooklyn International High School · journal 3","Fall 2025","A student who could solve the problems but not read them, and what changed when vocabulary came first."],
+  ["bihs-journal-4","Seeing Myself in My Student","Brooklyn International High School · journal 4","Fall 2025","Identity, language and family expectations, compared across her immigration and my move to an international school."],
+  ["bihs-journal-5","What I Assumed, and What I Found","Brooklyn International High School · journal 5","Fall 2025","How interrupted schooling and structural inequality changed my picture of immigrant students."],
+  ["positionality","Positionality Statement","Thinking Qualitatively","Fall 2026","Growing up between school systems, using AI myself, and what being an insider means for this study."],
+  ["pd-reflection","Professional Development Award Reflection","NYU Education Studies","2026","What TCEA, CALEC and the UN Chinese Language Day forum taught me about access, and why it has to be maintained at every level of a product."],
+  ["dongming-1","Reflections on the First Trip to Dongming","Urban Geography, NYU Shanghai","2025","A community center in Shanghai that overturned my assumptions about where strong communities exist."],
+  ["future-self","A Letter to My Future Self","Learning and the Meaning of Life","May 2026","Written to whoever I am once I'm building learning products, as a reminder of what they are for."],
+  ["perceptions-report","Perceptions of Higher Education","Research report for Professor Thomas Gold","2024","The summer research report behind the acknowledged article, covering public confidence, student views and support for international students."]]]];
+ return `<section class="wrap wi wr"><span class="sc">Writing</span><h1 style="margin-top:20px">Writing</h1><p class="intro" style="margin-bottom:clamp(40px,6vw,80px)">Essays, policy briefs and reflections, grouped by the questions they ask. Each opens in full.</p>
+ ${G.map(([h,d,items])=>`<div class="g fw"><h2>${esc(h)}</h2><p>${esc(d)}</p>${items.map(([f,t,c,y,a])=>`<button type="button" class="it" data-open="projects/writing/${f}.html" data-title="${esc(t)}"><div><h3>${esc(t)}</h3><span class="c" style="display:block;margin-top:6px">${esc(a)}</span></div><span class="c">${esc(c)}</span><span class="sc y">${esc(y)}</span></button>`).join("")}</div>`).join("")}</section>`;
+}
+function project(id){
+ const p=P[id];if(!p)return home();
+ const n=ORDER[(ORDER.indexOf(id)+1)%ORDER.length];
+ const te=T.find(e=>(e.work||[]).includes(id));
+ const sx=([h,b])=>`<div class="sx${h==="Reflection"?" rf":""}${h==="Grounding"?" gr":""}"><span class="sc">${esc(h)}</span><div>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${b}</p>`}</div></div>`;
+ const acts=[p.live?`<button type="button" data-open="${p.live}" data-title="${esc(p.t)}">${p.v1?"View version two":"View live"}</button>`:"",p.v1?`<button type="button" data-open="${p.v1}" data-title="${esc(p.t)}, earlier version">Earlier version</button>`:"",p.link?`<a href="${p.link}" target="_blank" rel="noopener">${esc(p.linkLabel||"Visit site")}</a>`:"",te?`<a href="#home" data-t="${te.id}">Place in the record</a>`:""].join("");
+ const hi=p.img?`<div class="hi">${p.live?`<button data-open="${p.live}" data-title="${esc(p.t)}" aria-label="Open ${esc(p.t)} live"><img class="photo" src="${p.img}" alt="${esc(p.t)}"></button>`:`<img class="photo" src="${p.img}" alt="${esc(p.t)}">`}</div>`:`<div class="hi fact">${esc(p.fact[0])}<span>${esc(p.fact[1])}</span></div>`;
+ const pl=p.plates.length?`<div class="pl${p.plates.length>=3?" three":""}">${p.plates.map(([s,c,o])=>`<figure>${o?`<button class="im" data-open="${o}" data-title="${esc(c)}"><img class="photo" src="${s}" alt="${esc(c)}" loading="lazy"></button>`:`<div class="im"><img class="photo" src="${s}" alt="${esc(c)}" loading="lazy"></div>`}<figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`:"";
+ return `<article class="wrap cs"><a class="back" href="#projects">← Projects</a>
+ <h1>${esc(p.t)}</h1>
+ <div class="lede"><span class="sc">${esc(p.cat)}</span><div><p>${esc(p.lede)}</p>${acts?`<div class="acts">${acts}</div>`:""}</div></div>
+ <div class="meta"><div><span class="sc">Context</span>${esc(p.course)}</div><div><span class="sc">Date</span>${esc(p.y)}</div><div><span class="sc">Role</span>${esc(p.role)}</div><div><span class="sc">Methods</span>${esc(p.tools)}</div></div>
+ ${hi}${p.s.map(sx).join("")}${pl}
+ <a class="nx" href="#p-${n}"><span class="sc">Next</span><h2>${esc(P[n].t)}</h2></a></article>`;
+}
+function about(){
+ const faq=[["Proposed graduate focus","The design of technology that keeps learners' attention on understanding. The central question is how AI assistance changes sustained attention. A second strand concerns multilingual learners and their families."],
+ ["The place of AI in a learning tool","AI should give practice and structure, and it should not hand over the answer."],
+ ["Languages","English and Mandarin."]];
+ return `<section class="wrap ab"><div class="ph"><img class="photo" src="jessie-nyu.jpg" alt="Jessie (Jiaao) Yu at NYU"></div>
+ <div class="tx"><span class="sc" style="display:block;margin-bottom:24px">About</span><h1>A family of teachers.</h1>
+ <p class="big">My parents are both teachers. They run a tutoring school in Chengde in Hebei province. Their classrooms were my childhood.</p>
+ <p>Public school in Chengde lasted until sixth grade. My parents saw early on how limiting China's exam system and the gaokao could be. In 2017 they moved me to an international boarding school in Beijing. That leap opened up a broader education and many more skills. My gratitude to them for taking it has never faded.</p>
+ <p>The first year was hard. Most classes were out of reach and so were real conversations with teachers. Math was the one subject that still made sense. So a classmate and I made a simple deal. "Translate the problem for me and I'll solve it for you." That habit of finding a way in never went away. Years later at Brooklyn International High School the roles reversed. This time my job was translating for newcomer students.</p>
+ <p>NYU brought me to New York in 2023 to study Education Studies with a minor in web programming. Spring 2025 took me to NYU Shanghai. College in New York has been a joy. The city is full of people and resources. Curiosity usually leads the way. At the TCEA edtech convention that meant going booth by booth to ask how each tool actually reaches a classroom. Persistence comes next. When something seems unfair the questions keep coming until it changes.</p>
+ <p>Graduate study in learning design comes next. The goal is technology that keeps learners' attention on understanding. That matters even more now that AI makes answers easy. It should also reach multilingual learners and their families without lowering the bar. Graduation is in December 2026.</p></div></section>
+ <section class="wrap"><span class="sc" style="display:block;margin-bottom:clamp(28px,4vw,48px)">A bit more</span><div class="cmg">
+  <figure class="cmc"><img class="photo" src="shots/aug-team.jpg" alt="Team Steinhardt at the All-University Games" loading="lazy"><span class="sc">All-University Games</span><h3>Team Steinhardt</h3><p>The loudest one on the sidelines, filming everything. NYU put the photo on its Instagram.</p></figure>
+  <div class="cmc"><span class="sc">Education Studies · 2026</span><h3>Speaking up for the summer course</h3><p>The Education Studies program did not offer a summer internship course, which meant its international students could not receive Curricular Practical Training (CPT) authorization for summer internships. I raised the issue with the program director on several occasions, reached out to fellow students to identify everyone affected, and continued to follow up with the director and our academic advisor. The program then added a summer internship course, taught by the director herself, and international students in our program can now pursue summer internships through CPT. I am proud to have helped make that possible.</p></div>
+ </div></section>
+ <section class="wrap"><span class="sc" style="display:block;margin-bottom:clamp(28px,4vw,48px)">Away from the desk</span><div class="otc">
+  <figure class="o1"><img class="photo" src="piano.jpg" alt="Jessie at the piano" loading="lazy"><figcaption><b>Piano</b><span>My charity piano recital, a fundraiser</span></figcaption></figure>
+  <figure class="o2"><img class="photo" src="chengde.jpg" alt="Chengde between green mountains" loading="lazy"><figcaption><b>Chengde, Hebei, China</b><span>My hometown</span></figcaption></figure>
+  <figure class="o3"><img class="photo" src="nyc.jpg" alt="Jessie by the water with the Manhattan skyline behind her" loading="lazy"><figcaption><b>New York</b><span>Home since 2023, at NYU</span></figcaption></figure>
+  <div class="o4"><p>Chinese calligraphy, pickleball, tennis and badminton. Travel and good food. And, quietly, Disney films.</p></div>
+ </div></section>
+ <section class="wrap"><div class="qa"><span class="sc">Positions</span><div>${faq.map(([q,a])=>`<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
+}
+function cv(){
+ const r=(d,t,o,s)=>`<div class="cvr"><span class="d">${esc(d)}</span><div><b>${esc(t)}</b><span class="o">${esc(o)}</span>${s?`<p>${esc(s)}</p>`:""}</div></div>`;
+ const tr=id=>{const e=TB[id];return r(e.d,e.t,e.org,e.sum)};
+ const sec=(h,body)=>`<div class="cvs"><span class="sc">${h}</span><div>${body}</div></div>`;
+ return `<section class="wrap cv"><div class="cv-h"><div><span class="sc">Curriculum vitae</span><h1 style="margin-top:16px">Jessie (Jiaao) Yu</h1><p>Learning design &amp; educational technology · New York · jessieyu0403@gmail.com</p></div><a class="pbtn" href="Resume-Jessie-Yu.pdf" target="_blank" rel="noopener">Print or save as PDF</a></div>
+ ${sec("Education",r("2023 – 2027","New York University, Steinhardt School","B.A. Education Studies, expected May 2027 · minor in Web Programming and Applications · GPA 4.0/4.0")+r("Spring 2025","NYU Shanghai","Study away semester, including Intro to Computer Science"))}
+ ${sec("Honors &amp; awards",r("March 2026","Education Studies Professional Development Award, NYU Steinhardt","$500 from the Education Studies program, which funded TCEA 2026 and part of my CALEC internship")+r("2023 – present","Dean's List, NYU Steinhardt","Every graded term"))}
+ ${sec("Research",["tq","goldbook","review","liberate","bnu","consult","gold"].map(tr).join(""))}
+ ${sec("Publications &amp; acknowledgments",r("2024","Acknowledged in Gold, T. (2024). American higher education at the crossroads: Between liberal arts and entrepreneurial education. Social Entrepreneurship Review, 2, 107–124.","doi.org/10.15678/SER.2024.2.07","“I would like to thank Jessie Yu and Kenzi Yang for their research during summer 2024 that supported part of this analysis.”"))}
+ ${sec("Teaching",["brooklyn","testdaily"].map(tr).join(""))}
+ ${sec("Leadership &amp; work",["sfhs","calec","unidayan","uniview"].map(tr).join(""))}
+ ${sec("Selected writing",r("2025","Beyond Test-Optional: Evaluating the Equity Implications of SAT Test-Optional Admissions","Policy brief · Introduction to Education Policy Analysis")+r("2025","AI Education in America","Class-led discussion · Introduction to Education Policy Analysis")+r("2024","Incorporating AI in Curriculum","Paper · Introduction to US Education")+r("2024","ChatGPT at Educational Crossroads: Innovation or Intrusion?","Research essay · Writing Workshop II"))}
+ ${sec("Conferences",r("2026","TCEA Convention & Exposition, San Antonio","Attended with the Education Studies Professional Development Award"))}
+ ${sec("Selected projects",["planner","abstraction","itclass","memory","gold"].map(id=>{const p=P[id];return r(p.y,p.t,p.course,p.lede)}).join(""))}
+ ${sec("Skills",r("Research","Survey design and analysis, qualitative methods, systematic review","Instrument design, observation, semi-structured interviews, open coding, Boolean database searches")+r("Data","R, SPSS, Python","")+r("Development","HTML, CSS, JavaScript, PHP, Python","Canvas 2D, Web Audio API, SVG, localStorage")+r("Design","Adobe Illustrator, Photoshop, Figma","")+r("Certificate","AI Professional Certificate","")+r("Languages","English, Mandarin Chinese","Translation of children's books and platform content"))}
+ </section>`;
+}
+function contact(){return `<section class="wrap ct"><span class="sc">Correspondence</span><div class="em" id="mail">jessieyu0403@gmail.com</div><div class="row2"><button type="button" id="copy">Copy address</button><a href="#cv">Curriculum vitae</a><a href="https://www.linkedin.com/in/jessie-yu-356371299" target="_blank" rel="noopener">LinkedIn</a></div></section>`}
+
+/* interactions */
+/* photo viewer: any photo that is not already a link opens full size */
+const lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");
+function zoomable(){V.querySelectorAll("img.photo").forEach(im=>{if(im.closest("a,button"))return;im.classList.add("zoom");im.tabIndex=0;im.setAttribute("role","button");im.setAttribute("aria-label","Enlarge photo. "+(im.alt||""))})}
+function zoom(im){const f=im.closest("figure"),c=f&&f.querySelector("figcaption");lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=c?[...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" · "):im.alt;lb.showModal()}
+document.addEventListener("click",e=>{const im=e.target.closest("img.zoom");if(im)zoom(im)});
+document.addEventListener("keydown",e=>{const im=e.target.closest&&e.target.closest("img.zoom");if(im&&(e.key==="Enter"||e.key===" ")){e.preventDefault();zoom(im)}});
+lb.addEventListener("click",e=>{if(e.target!==lbi)lb.close()});
+const peek=document.getElementById("peek"),pim=peek.querySelector("img");
+let px=0,py=0,tx=0,ty=0,raf=0;
+function peekLoop(){px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.transform=`translate3d(${px+48}px,${py-200}px,0)`;raf=Math.abs(tx-px)+Math.abs(ty-py)>.5?requestAnimationFrame(peekLoop):0}
+document.addEventListener("pointermove",e=>{if(!peek.classList.contains("on"))return;tx=e.clientX;ty=e.clientY;if(RM){px=tx;py=ty;peek.style.transform=`translate3d(${px+48}px,${py-200}px,0)`}else if(!raf)raf=requestAnimationFrame(peekLoop)});
+document.addEventListener("pointerover",e=>{const r=e.target.closest("[data-peek]");if(r&&matchMedia("(hover:hover) and (min-width:901px)").matches&&r.getAttribute("aria-expanded")!=="true"){pim.src=r.dataset.peek;tx=px=e.clientX;ty=py=e.clientY;peek.style.transform=`translate3d(${px+48}px,${py-200}px,0)`;peek.classList.add("on")}});
+document.addEventListener("pointerout",e=>{const r=e.target.closest("[data-peek]");if(r&&!r.contains(e.relatedTarget))peek.classList.remove("on")});
+
+function rerender(){document.getElementById("rb").innerHTML=recordBody();document.getElementById("ctl").innerHTML=ctl();zoomable();
+ if(!RM)document.querySelectorAll("#rb .row").forEach((r,i)=>r.animate([{opacity:0,transform:"translateX(-14px)"},{opacity:1,transform:"none"}],{duration:450,delay:Math.min(i,12)*35,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"}))}
+let pending=null;
+function route(){
+ peek.classList.remove("on");
+ const h=location.hash.slice(1)||"home";let nav=h,html;
+ if(h.startsWith("p-")){html=project(h.slice(2));nav="projects"}
+ else if(h==="work")html=work();else if(h==="projects")html=projects();else if(h==="about")html=about();else if(h==="contact")html=contact();else if(h==="cv")html=cv();else if(h==="writing")html=writing();
+ else{kf="all";html=home();nav="home"}
+ V.innerHTML=html;zoomable();
+ if(!RM&&nav!=="home")V.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:600,easing:"cubic-bezier(.2,.7,.2,1)"});
+ document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ scrollTo(0,0);
+ if(pending){const id=pending;pending=null;OPEN.add(id);rerender();requestAnimationFrame(()=>{const el=document.getElementById("t-"+id);el&&el.scrollIntoView({block:"start"})})}
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("a[data-t]");if(t){pending=t.dataset.t;if(!location.hash||location.hash==="#home"){e.preventDefault();route()}return}
+ const k=e.target.closest("#ctl [data-k]");if(k){kf=k.dataset.k;rerender();return}
+ if(e.target.closest("#sort")){newest=!newest;rerender();return}
+ const r=e.target.closest("[data-row]");if(r){const id=r.dataset.row,on=r.getAttribute("aria-expanded")!=="true";r.setAttribute("aria-expanded",on);document.getElementById("d-"+id).classList.toggle("on",on);on?OPEN.add(id):OPEN.delete(id);peek.classList.remove("on");return}
+ if(e.target.id==="copy"){const b=e.target,m=document.getElementById("mail");const done=ok=>{b.textContent=ok?"Copied":"Address selected";setTimeout(()=>b.textContent="Copy address",2000)};
+  const sel=()=>{getSelection().selectAllChildren(m);done(false)};try{navigator.clipboard.writeText(m.textContent).then(()=>done(true),sel)}catch(_){sel()}}
+});
+const v=document.getElementById("viewer"),fr=document.getElementById("vframe");let last=null;
+function open(src,t,from){last=from;fr.src=src;document.getElementById("vt").textContent=t;document.getElementById("vnew").href=src;v.classList.add("on");document.body.style.overflow="hidden";document.getElementById("vclose").focus()}
+function close(){v.classList.remove("on");fr.src="about:blank";document.body.style.overflow="";if(last)last.focus()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){e.preventDefault();open(b.dataset.open,b.dataset.title||"",b)}});
+document.getElementById("vclose").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&v.classList.contains("on"))close()});
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>

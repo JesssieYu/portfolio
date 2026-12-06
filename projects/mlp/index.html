@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meaningful Learning Planner</title>
+  <style>
+    :root {
+      --pink: #ff9ecb;
+      --peach: #ffd3a5;
+      --butter: #fff3a3;
+      --mint: #b8f7d4;
+      --sky: #a7d8ff;
+      --lavender: #d9c5ff;
+      --ink: #2f2940;
+      --soft-ink: #675f78;
+      --white: rgba(255, 255, 255, 0.78);
+      --shadow: 0 18px 45px rgba(91, 67, 120, 0.18);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, var(--pink), transparent 28%),
+        radial-gradient(circle at 90% 8%, var(--butter), transparent 26%),
+        radial-gradient(circle at 15% 80%, var(--mint), transparent 30%),
+        radial-gradient(circle at 86% 85%, var(--lavender), transparent 32%),
+        linear-gradient(135deg, #fff8fd, #eef9ff 48%, #fff8e8);
+      overflow-x: hidden;
+    }
+
+    .candy-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+      animation: float 9s ease-in-out infinite alternate;
+    }
+
+    .blob:nth-child(1) { width: 150px; height: 150px; background: var(--pink); top: 12%; left: 5%; }
+    .blob:nth-child(2) { width: 90px; height: 90px; background: var(--butter); top: 42%; right: 8%; animation-delay: 1s; }
+    .blob:nth-child(3) { width: 130px; height: 130px; background: var(--sky); bottom: 8%; left: 14%; animation-delay: 2s; }
+    .blob:nth-child(4) { width: 110px; height: 110px; background: var(--lavender); bottom: 18%; right: 18%; animation-delay: 3s; }
+
+    @keyframes float {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-24px) scale(1.06); }
+    }
+
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 22px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: white;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    section {
+      margin: 28px 0;
+      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 26px;
+      padding: 54px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--butter), var(--mint));
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 5.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.08em;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--soft-ink);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .hero p {
+      max-width: 660px;
+      font-size: 1.1rem;
+    }
+
+    .hero-card {
+      padding: 26px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.95);
+      display: grid;
+      gap: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: white;
+      box-shadow: 0 8px 22px rgba(91, 67, 120, 0.12);
+    }
+
+    .section-inner {
+      padding: 42px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      border-radius: 24px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.9);
+      padding: 22px;
+      min-height: 130px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin: 12px 0 7px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      padding: 14px 15px;
+      font: inherit;
+      color: var(--ink);
+      background: rgba(255,255,255,0.88);
+      outline: 2px solid transparent;
+      transition: outline 0.2s, transform 0.2s;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--pink);
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font: inherit;
+      font-weight: 850;
+      color: var(--ink);
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--pink), var(--butter));
+      box-shadow: 0 10px 25px rgba(255, 135, 191, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 12px;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(255, 135, 191, 0.32);
+    }
+
+    .secondary-btn {
+      background: linear-gradient(135deg, var(--sky), var(--mint));
+    }
+
+    .output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.82);
+      color: var(--soft-ink);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .answer-guide {
+      display: none;
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px dashed rgba(103, 95, 120, 0.28);
+      color: var(--soft-ink);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .answer-guide.open {
+      display: block;
+    }
+
+    .tiny-note {
+      font-size: 0.9rem;
+      color: var(--soft-ink);
+      margin-top: 8px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.74);
+      font-weight: 700;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: #ff78b7;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .number-badge {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.76);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.95);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2.2rem;
+      letter-spacing: -0.06em;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 20px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--butter), var(--mint), var(--sky));
+      border-radius: inherit;
+      transition: width 0.5s ease;
+    }
+
+    .reward-pop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      max-width: 330px;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow);
+      transform: translateY(130%);
+      transition: transform 0.35s ease;
+      border: 1px solid white;
+    }
+
+    .reward-pop.show {
+      transform: translateY(0);
+    }
+
+    .reward-pop h3 {
+      margin-bottom: 6px;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 50;
+      animation: fall 1.7s linear forwards;
+      border-radius: 3px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px;
+      color: var(--soft-ink);
+    }
+
+    @media (max-width: 850px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 34px 24px;
+      }
+
+      .section-inner {
+        padding: 28px 20px;
+      }
+
+      .grid, .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="candy-bg" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <span>Meaningful Learning Planner</span>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#before">Before</a>
+      <a href="#during">During</a>
+      <a href="#after">After</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <span class="kicker">From task completion to meaningful engagement</span>
+        <h1>Learn With Purpose.</h1>
+        <p>
+          This prototype is designed for college students who want to move beyond simply finishing assignments.
+          It supports meaningful learning through four steps: clear goals, active engagement, reflection, and a supportive environment.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Goals</span>
+          <span class="pill">Engagement</span>
+          <span class="pill">Reflection</span>
+          <span class="pill">Environment</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>Why this tool?</h2>
+        <p>
+          Higher education often measures learning through deadlines, grades, and completed assignments. This planner asks a different question:
+          did the learning actually change how the student thinks, acts, or understands the world?
+        </p>
+      </div>
+    </section>
+
+    <section id="before">
+      <div class="section-inner">
+        <span class="kicker">Before learning</span>
+        <h2>Prepare with purpose</h2>
+        <p>Use this section before class, reading, or studying. The goal is to enter learning with direction instead of passively waiting for information.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Course information</h3>
+            <label for="course">Course / Topic</label>
+            <input id="course" type="text" placeholder="Example: Learning, Meaning, and Purpose" />
+            <label for="date">Class or due date</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="card">
+            <h3>Learning goal</h3>
+            <label for="goal">What do you want to understand?</label>
+            <textarea id="goal" placeholder="By the end of this class, I want to understand..."></textarea>
+            <button onclick="saveGoal()">Save learning goal</button>
+          </div>
+          <div class="card full">
+            <h3>AI-supported reading preparation</h3>
+            <p>This is a mock AI feature for the prototype. Paste a reading title or topic, then generate a preparation quiz, discussion questions, and sample answer guides.</p>
+            <label for="reading">Reading / Topic</label>
+            <textarea id="reading" placeholder="Paste a reading title, paragraph, or topic here..."></textarea>
+            <button onclick="generateReadingQuiz()">Generate reading quiz</button>
+            <button class="secondary-btn" onclick="generateDiscussionQuestions()">Generate discussion questions</button>
+            <div id="beforeOutput" class="output">Your AI-supported preparation will appear here.</div>
+            <button id="beforeGuideBtn" class="secondary-btn" onclick="toggleGuide('beforeGuide')" style="display:none;">Show answer guide</button>
+            <div id="beforeGuide" class="answer-guide"></div>
+            <p class="tiny-note">The answer guide is hidden first so students try the questions before checking support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="during">
+      <div class="section-inner">
+        <span class="kicker">During learning</span>
+        <h2>Stay actively engaged</h2>
+        <p>Meaningful learning requires participation. Use this section during or immediately after class to track attention, notes, and interaction.</p>
+        <div class="grid">
+          <div class="card full">
+            <h3>Class notes</h3>
+            <label for="notes">Key ideas from class</label>
+            <textarea id="notes" placeholder="Write important concepts, examples, questions, or connections here..."></textarea>
+            <button onclick="saveNotes()">Save notes</button>
+          </div>
+          <div class="card">
+            <h3>Participation tracker</h3>
+            <div class="counter">
+              <button onclick="changeCount('questions', 1)">+ Question</button>
+              <button onclick="changeCount('answers', 1)">+ Answer</button>
+            </div>
+            <p style="margin-top: 14px;">Questions asked</p>
+            <div class="number-badge" id="questionsCount">0</div>
+            <p style="margin-top: 14px;">Questions answered</p>
+            <div class="number-badge" id="answersCount">0</div>
+          </div>
+          <div class="card">
+            <h3>Focus check</h3>
+            <label for="focus">How present were you?</label>
+            <select id="focus" onchange="updateDashboard()">
+              <option value="0">Choose one</option>
+              <option value="3">Fully focused</option>
+              <option value="2">Somewhat focused</option>
+              <option value="1">Very distracted</option>
+            </select>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" class="task" /> I connected today’s topic to my own experience.</label>
+              <label class="check-item"><input type="checkbox" class="task" /> I discussed one idea with a peer.</label>
+              <label class="check-item"><input type="checkbox" class="task" /> I avoided multitasking during class.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="after">
+      <div class="section-inner">
+        <span class="kicker">After learning</span>
+        <h2>Reflect and act</h2>
+        <p>Reflection turns effort into growth. This section helps students review, ask questions, and plan their next step.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Reflection prompts</h3>
+            <label for="reflection">What did you learn, and what still confuses you?</label>
+            <textarea id="reflection" placeholder="Today I learned... I am still confused about..."></textarea>
+            <button onclick="saveReflection()">Save reflection</button>
+          </div>
+          <div class="card">
+            <h3>Review checklist</h3>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" class="task" /> I reviewed my notes.</label>
+              <label class="check-item"><input type="checkbox" class="task" /> I completed the reading.</label>
+              <label class="check-item"><input type="checkbox" class="task" /> I prepared one question for office hours.</label>
+              <label class="check-item"><input type="checkbox" class="task" /> I connected this topic to my major or future work.</label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Assignment planner</h3>
+            <label for="assignment">Upcoming assignment</label>
+            <input id="assignment" type="text" placeholder="Example: Final reflection paper" />
+            <label for="firstStep">First small step</label>
+            <input id="firstStep" type="text" placeholder="Example: Write outline" />
+            <button onclick="saveAssignment()">Save assignment plan</button>
+          </div>
+          <div class="card">
+            <h3>Mock AI practice quiz</h3>
+            <p>Use this as a better AI practice: not to copy answers, but to test understanding. The answer guide gives a sample structure, not a final answer to submit.</p>
+            <button onclick="generatePracticeQuiz()">Generate practice questions</button>
+            <div id="afterOutput" class="output">Practice questions will appear here.</div>
+            <button id="afterGuideBtn" class="secondary-btn" onclick="toggleGuide('afterGuide')" style="display:none;">Show answer guide</button>
+            <div id="afterGuide" class="answer-guide"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="section-inner">
+        <span class="kicker">Learning dashboard</span>
+        <h2>Your meaningful learning progress</h2>
+        <p>This dashboard does not measure learning only by grades. It tracks preparation, engagement, reflection, and follow-through.</p>
+        <div class="dashboard-grid">
+          <div class="stat"><strong id="goalsStat">0</strong><span>Goals saved</span></div>
+          <div class="stat"><strong id="notesStat">0</strong><span>Notes saved</span></div>
+          <div class="stat"><strong id="reflectionStat">0</strong><span>Reflections saved</span></div>
+          <div class="stat"><strong id="taskStat">0</strong><span>Tasks completed</span></div>
+        </div>
+        <div class="progress-wrap" aria-label="Meaningful learning progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div id="summary" class="output">Start by saving a learning goal.</div>
+        <button onclick="saveProgress()">Save progress</button>
+        <button class="secondary-btn" onclick="loadProgress()">Load progress</button>
+        <button class="secondary-btn" onclick="resetProgress()">Reset progress</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Jessie Yu 2026
+  </footer>
+
+  <div id="reward" class="reward-pop" role="status" aria-live="polite">
+    <h3>Sweet progress! 🍬</h3>
+    <p id="rewardText">You completed a meaningful learning step.</p>
+  </div>
+
+  <script>
+    const state = {
+      goals: 0,
+      notes: 0,
+      reflections: 0,
+      questions: 0,
+      answers: 0,
+      assignments: 0
+    };
+
+    const taskCheckboxes = () => Array.from(document.querySelectorAll('.task'));
+
+    taskCheckboxes().forEach(box => {
+      box.addEventListener('change', () => {
+        updateDashboard();
+        if (box.checked) showReward('Nice! You completed one learning action.');
+      });
+    });
+
+    function saveGoal() {
+      const goal = document.getElementById('goal').value.trim();
+      if (!goal) return showReward('Add a learning goal first.');
+      state.goals += 1;
+      updateDashboard();
+      showReward('Goal saved. Purpose makes learning easier to sustain.');
+    }
+
+    function saveNotes() {
+      const notes = document.getElementById('notes').value.trim();
+      if (!notes) return showReward('Write at least one note first.');
+      state.notes += 1;
+      updateDashboard();
+      showReward('Notes saved. Active engagement unlocked!');
+    }
+
+    function saveReflection() {
+      const reflection = document.getElementById('reflection').value.trim();
+      if (!reflection) return showReward('Write a short reflection first.');
+      state.reflections += 1;
+      updateDashboard();
+      showReward('Reflection saved. This is how learning becomes growth.');
+    }
+
+    function saveAssignment() {
+      const assignment = document.getElementById('assignment').value.trim();
+      const firstStep = document.getElementById('firstStep').value.trim();
+      if (!assignment || !firstStep) return showReward('Add an assignment and one first step.');
+      state.assignments += 1;
+      updateDashboard();
+      showReward('Assignment plan saved. Small steps reduce anxiety.');
+    }
+
+    function changeCount(type, amount) {
+      state[type] = Math.max(0, state[type] + amount);
+      document.getElementById(type + 'Count').textContent = state[type];
+      updateDashboard();
+      showReward(type === 'questions' ? 'Great question! Curiosity matters.' : 'Great participation! Engagement matters.');
+    }
+
+    function generateReadingQuiz() {
+      const topic = document.getElementById('reading').value.trim() || 'today’s reading';
+      const questions = `Mock AI Reading Quiz for: ${topic}
+
+1. What is the main idea of this reading or topic?
+2. Which concept feels most connected to your life or major?
+3. What is one claim you agree with, and why?
+4. What is one part that still feels unclear?
+5. How could this idea change the way you approach learning?`;
+      const guide = `Answer Guide for: ${topic}
+
+1. Identify the central claim in one sentence. Avoid listing details only.
+
+2. Choose one concept and explain why it matters to your academic or personal experience.
+
+3. State the claim, then support your response with a reason or example.
+
+4. Name a specific confusing term, argument, or example so you can ask about it in class.
+
+5. Connect the reading to one concrete learning behavior, such as preparation, note-taking, reflection, or asking questions.
+
+Note: This prototype provides sample answer guides. For a real course reading, answers should be checked against the actual text and class discussion.`;
+      document.getElementById('beforeOutput').textContent = questions;
+      setGuide('beforeGuide', 'beforeGuideBtn', guide);
+      showReward('Mock AI generated reading questions. Try answering before opening the guide.');
+    }
+
+    function generateDiscussionQuestions() {
+      const topic = document.getElementById('reading').value.trim() || 'today’s topic';
+      const questions = `Discussion Questions for: ${topic}
+
+1. How does this topic connect to meaningful learning?
+2. What would change if students approached this topic with purpose instead of only trying to finish an assignment?
+3. What is one real-world example that helps explain this idea?`;
+      const guide = `Sample Responses for: ${topic}
+
+1. It connects to meaningful learning because it asks students to move beyond memorization and consider how the idea changes their thinking or behavior.
+
+2. Students would prepare more intentionally, ask better questions, and connect the topic to their own goals instead of treating it as another task.
+
+3. A student preparing for class by writing questions in advance is more likely to participate and remember the material than a student who only reads quickly before the deadline.
+
+Note: These are sample responses for demonstration. A real response should use evidence from the assigned reading.`;
+      document.getElementById('beforeOutput').textContent = questions;
+      setGuide('beforeGuide', 'beforeGuideBtn', guide);
+      showReward('Discussion questions generated. Try responding first, then check the guide.');
+    }
+
+    function generatePracticeQuiz() {
+      const notes = document.getElementById('notes').value.trim();
+      const topic = document.getElementById('course').value.trim() || 'your course topic';
+      const questions = `Practice Questions for: ${topic}
+
+1. Explain one key concept from your notes in your own words.
+2. Give an example of how this concept appears outside the classroom.
+3. What would be a strong exam question about this topic?
+4. What is one misunderstanding a student might have?
+5. Write a short answer using evidence from class.
+
+${notes ? 'Based on your notes, focus especially on: ' + notes.slice(0, 120) + '...' : 'Tip: Add class notes first to make practice more specific.'}`;
+      const guide = `Answer Guide for: ${topic}
+
+1. Define the concept clearly, then explain why it matters.
+
+2. Use a specific personal, social, or professional example instead of a general statement.
+
+3. Write a question that asks for explanation or application, not just memorization.
+
+4. Identify a common confusion and explain how you would correct it.
+
+5. Start with a claim, support it with one course idea, and finish by explaining its significance.
+
+Note: This answer guide supports studying. It should not be copied as a final assignment response.`;
+      document.getElementById('afterOutput').textContent = questions;
+      setGuide('afterGuide', 'afterGuideBtn', guide);
+      showReward('Practice questions generated. Try answering before opening the guide.');
+    }
+
+    function updateDashboard() {
+      const completedTasks = taskCheckboxes().filter(box => box.checked).length;
+      const focusValue = Number(document.getElementById('focus').value || 0);
+      const score = Math.min(100,
+        state.goals * 12 +
+        state.notes * 12 +
+        state.reflections * 14 +
+        state.assignments * 10 +
+        completedTasks * 7 +
+        state.questions * 5 +
+        state.answers * 5 +
+        focusValue * 4
+      );
+
+      document.getElementById('goalsStat').textContent = state.goals;
+      document.getElementById('notesStat').textContent = state.notes;
+      document.getElementById('reflectionStat').textContent = state.reflections;
+      document.getElementById('taskStat').textContent = completedTasks;
+      document.getElementById('progressBar').style.width = score + '%';
+
+      let message = 'Start by saving a learning goal.';
+      if (score >= 25) message = 'You are building structure around your learning.';
+      if (score >= 50) message = 'You are moving from task completion toward active engagement.';
+      if (score >= 75) message = 'You are connecting goals, engagement, reflection, and action.';
+      if (score >= 95) message = 'Meaningful learning cycle complete. You did more than finish work—you reflected on it.';
+      document.getElementById('summary').textContent = message;
+    }
+
+    function saveProgress() {
+      const progress = {
+        state,
+        course: document.getElementById('course').value,
+        date: document.getElementById('date').value,
+        goal: document.getElementById('goal').value,
+        reading: document.getElementById('reading').value,
+        notes: document.getElementById('notes').value,
+        reflection: document.getElementById('reflection').value,
+        assignment: document.getElementById('assignment').value,
+        firstStep: document.getElementById('firstStep').value,
+        focus: document.getElementById('focus').value,
+        tasks: taskCheckboxes().map(box => box.checked),
+        beforeOutput: document.getElementById('beforeOutput').textContent,
+        afterOutput: document.getElementById('afterOutput').textContent,
+        beforeGuide: document.getElementById('beforeGuide').textContent,
+        afterGuide: document.getElementById('afterGuide').textContent
+      };
+      localStorage.setItem('meaningfulLearningPlannerProgress', JSON.stringify(progress));
+      showReward('Progress saved in this browser.');
+    }
+
+    function loadProgress() {
+      const saved = localStorage.getItem('meaningfulLearningPlannerProgress');
+      if (!saved) return showReward('No saved progress found in this browser.');
+      const progress = JSON.parse(saved);
+      Object.assign(state, progress.state || {});
+      document.getElementById('course').value = progress.course || '';
+      document.getElementById('date').value = progress.date || '';
+      document.getElementById('goal').value = progress.goal || '';
+      document.getElementById('reading').value = progress.reading || '';
+      document.getElementById('notes').value = progress.notes || '';
+      document.getElementById('reflection').value = progress.reflection || '';
+      document.getElementById('assignment').value = progress.assignment || '';
+      document.getElementById('firstStep').value = progress.firstStep || '';
+      document.getElementById('focus').value = progress.focus || '0';
+      taskCheckboxes().forEach((box, index) => box.checked = Boolean(progress.tasks && progress.tasks[index]));
+      document.getElementById('beforeOutput').textContent = progress.beforeOutput || 'Your AI-supported preparation will appear here.';
+      document.getElementById('afterOutput').textContent = progress.afterOutput || 'Practice questions will appear here.';
+      if (progress.beforeGuide) setGuide('beforeGuide', 'beforeGuideBtn', progress.beforeGuide);
+      if (progress.afterGuide) setGuide('afterGuide', 'afterGuideBtn', progress.afterGuide);
+      document.getElementById('questionsCount').textContent = state.questions || 0;
+      document.getElementById('answersCount').textContent = state.answers || 0;
+      updateDashboard();
+      showReward('Progress loaded from this browser.');
+    }
+
+    function resetProgress() {
+      localStorage.removeItem('meaningfulLearningPlannerProgress');
+      location.reload();
+    }
+
+    function setGuide(guideId, buttonId, text) {
+      const guide = document.getElementById(guideId);
+      const button = document.getElementById(buttonId);
+      guide.textContent = text;
+      guide.classList.remove('open');
+      button.style.display = 'inline-block';
+      button.textContent = 'Show answer guide';
+    }
+
+    function toggleGuide(guideId) {
+      const guide = document.getElementById(guideId);
+      const button = guideId === 'beforeGuide' ? document.getElementById('beforeGuideBtn') : document.getElementById('afterGuideBtn');
+      guide.classList.toggle('open');
+      button.textContent = guide.classList.contains('open') ? 'Hide answer guide' : 'Show answer guide';
+    }
+
+    function showReward(text) {
+      document.getElementById('rewardText').textContent = text;
+      const reward = document.getElementById('reward');
+      reward.classList.add('show');
+      createConfetti();
+      setTimeout(() => reward.classList.remove('show'), 2600);
+    }
+
+    function createConfetti() {
+      const colors = ['#ff9ecb', '#ffd3a5', '#fff3a3', '#b8f7d4', '#a7d8ff', '#d9c5ff'];
+      for (let i = 0; i < 22; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 0.35 + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2000);
+      }
+    }
+
+    updateDashboard();
+  </script>
+</body>
+</html>

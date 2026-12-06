@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Resources for Teachers</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body class="page-grid resources-page">
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="site-title" href="index.html">Integrating IT in the Classroom</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="strategies.html">Classroom Strategies</a></li>
+          <li><a href="resources.html" aria-current="page">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="On this page">
+
+    <section class="sidebar-box">
+      <h2 class="sidebar-title">On this page</h2>
+      <ul class="sidebar-list">
+        <li><a href="#lms">LMS / class sites</a></li>
+        <li><a href="#creation">Creation tools</a></li>
+        <li><a href="#assessment">Assessment & polls</a></li>
+        <li><a href="#a11y">Accessibility helpers</a></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="page-main">
+    <article class="content-article">
+      <h1>Teacher-friendly tools</h1>
+      <p>These examples are for illustration — use tools approved by your school.</p>
+      <p class="reveal-hint">
+        Tip: Click any section title to reveal a short explanation of how the tool supports learning.
+      </p>
+
+      <div class="resources-grid">
+        <section id="lms" class="resource-card">
+          <h2 class="reveal-title">LMS / class sites</h2>
+
+          <!-- reveal content -->
+          <p class="hidden reveal-content">
+            LMS platforms help students stay organized by keeping assignments, instructions, and materials in one place.
+            They also increase transparency for families and reduce cognitive load for learners who benefit from clear routines.
+          </p>
+
+          <ul>
+            <li>Google Classroom (assignments + announcements)</li>
+            <li>Canvas (modules + pages)</li>
+            <li>Moodle (open-source option)</li>
+          </ul>
+        </section>
+
+        <section id="creation" class="resource-card">
+          <h2 class="reveal-title">Creation tools</h2>
+          <!-- reveal content -->
+          <p class="hidden reveal-content">
+            Creation tools allow students to express understanding through visuals, multimedia, and co-created materials.
+            These tools support Universal Design for Learning by offering multiple means of representation and expression.
+          </p>
+          <ul>
+            <li>Canva or D2L for Education (visuals, posters)</li>
+            <li>Padlet (visual boards, student voice)</li>
+            <li>Slides / PowerPoint (guided notes)</li>
+          </ul>
+        </section>
+
+        <section id="assessment" class="resource-card">
+          <h2 class="reveal-title">Assessment & polls</h2>
+          <!-- reveal content -->
+          <p class="hidden reveal-content">
+            Digital check-ins give teachers quick insight into misunderstandings and allow quieter students to participate.
+            They make formative assessment easier, faster, and more equitable during lessons.
+          </p>
+          <ul>
+            <li>Google Forms / Microsoft Forms</li>
+            <li>Kahoot / Quizizz (review games)</li>
+            <li>Mentimeter (live class input)</li>
+          </ul>
+        </section>
+
+        <section id="a11y" class="resource-card">
+          <h2 class="reveal-title">Accessibility helpers</h2>
+          <!-- reveal content -->
+          <p class="hidden reveal-content">
+            Accessibility tools help students who process information differently by providing captions, text-to-speech,
+            or alternate formats. These supports benefit many learners beyond those with formal accommodations.
+          </p>
+          <ul>
+            <li>Captioned videos</li>
+            <li>Immersive Reader (in Microsoft products)</li>
+            <li>Recorded instructions in your LMS</li>
+          </ul>
+        </section>
+        
+      </div>
+
+      <figure class="wide-figure">
+        <img src="images/classroom-collab.jpg" srcset="images/classroom-collab.jpg 1x, images/classroom-collab@2x.jpg 2x" alt="Students and teacher working together around a screen.">
+        <figcaption>Technology should aid.</figcaption>
+      </figure>
+
+
+      <section id="share-tool" class="contact-section" aria-label="Form to share classroom resources">
+        <h2>Share a classroom-friendly tool</h2>
+        <p>
+          Know a website, app, or platform that works well with children? Share it here. This form uses Formspree
+          so that responses can be emailed to the teacher.
+        </p>
+        <form class="contact-form" action="https://formspree.io/f/mgvrbbqk" method="POST">
+          <div>
+            <label for="teacher-name">Name</label>
+            <input id="teacher-name" name="name" type="text" required>
+          </div>
+
+          <div>
+            <label for="teacher-email">Email</label>
+            <input id="teacher-email" name="email" type="email" required>
+          </div>
+
+          <div>
+            <label for="tool-name">Tool name or link</label>
+            <input id="tool-name" name="tool" type="text" required>
+          </div>
+
+          <div>
+            <label for="tool-notes">How would you use this with students?</label>
+            <textarea id="tool-notes" name="notes" rows="4"></textarea>
+          </div>
+
+          <button type="submit">Send suggestion</button>
+        </form>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Integrating IT in the Classroom · Jessie Yu</p>
+  </footer>
+
+</body>
+</html>

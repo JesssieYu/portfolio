@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>HTML + CSS Drawing — Ocean</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <main id="stage" aria-label="HTML and CSS Drawing">
+            <!-- Background layer: LIGHT video -->
+             <video class="bg-video bg-video--light" autoplay muted loop playsinline aria-hidden="true">
+                <source media="(max-width: 853px) and (max-height: 480px)" src="video/sea-480.mp4" type="video/mp4">
+                <source media="(max-width: 1280px) and (max-height: 720px)" src="video/sea-720.mp4" type="video/mp4">
+                <source src="video/sea-1080.mp4" type="video/mp4">
+             </video>
+            <!-- Background layer: DARK video -->
+             <video class="bg-video bg-video--dark" autoplay muted loop playsinline aria-hidden="true">
+                <source media="(max-width: 853px) and (max-height: 480px)" src="video/ocean-480.mp4" type="video/mp4">
+                <source media="(max-width: 1280px) and (max-height: 720px)" src="video/ocean-720.mp4" type="video/mp4">
+                <source src="video/ocean-1080.mp4" type="video/mp4">
+             </video>
+            <!-- Middle layer: CSS Grid of images -->
+             <section class="photo-grid" aria-label="Fish collage">
+                <img src="images/fish1.jpg" alt="" />
+                <img src="images/fish2.jpg" alt="" />
+                <img src="images/fish3.jpg" alt="" />
+                <img src="images/fish4.jpg" alt="" />
+                <img src="images/fish5.jpg" alt="" />
+                <img src="images/fish6.jpg" alt="" />
+             </section>
+            
+            <!-- Foreground layer: overlays + subtle shapes -->
+             <div class="overlay overlay--tint" aria-hidden="true"></div>
+             <div class="overlay overlay--glow" aria-hidden="true"></div>
+             <div class="overlay overlay--bubbles" aria-hidden="true"></div>
+
+            <!-- Audio (required) -->
+             <audio class="audio" controls autoplay loop>
+                <source src="audio/ocean-waves.mp3" type="audio/mpeg">
+             </audio>
+        </main>
+    </body>
+</html>

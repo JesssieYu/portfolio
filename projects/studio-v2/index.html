@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Coding Studies · v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--stone:#eeede9;--ink:#22211e;--mute:#7d7972;--line:#dddbd5;--disp:"Libre Caslon Display",Georgia,serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 var(--text)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sc{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.btn:focus-visible,.list button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+header b{font:400 21px var(--disp)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:44px 0 30px;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(40px,5.6vw,76px)}
+.hero p{margin:0;color:var(--mute);max-width:52ch}
+.ex{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px;padding:28px 0 60px}
+.list{list-style:none;margin:0;padding:0;position:sticky;top:20px;align-self:start}
+.list button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:6px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute);transition:color .25s,padding .35s}
+.list button span:first-child{font:400 15px var(--disp)}
+.list button b{font:400 20px/1.2 var(--disp)}
+.list button:hover{color:var(--ink)}
+.list button[aria-current=true]{color:var(--ink);padding-left:8px}
+.stage{background:var(--stone);aspect-ratio:16/10;position:relative;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.run{all:unset;cursor:pointer;position:absolute;left:20px;bottom:20px;background:var(--bg);padding:10px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.run:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.meta h2{font-size:clamp(32px,3.6vw,52px)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.notes div{padding:18px 20px 0 0}
+.notes div+div{padding-left:20px;border-left:1px solid var(--line)}
+.notes p{margin:8px 0 0;font-size:15.5px}
+.hint{font-size:14px;color:var(--mute);margin-top:18px}
+footer .wrap{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero,.ex{grid-template-columns:1fr}.list{position:static;display:flex;overflow-x:auto;gap:18px}.list li{flex:none}.list button{border-bottom:0}.notes{grid-template-columns:1fr}.notes div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Creative Coding Studies</b><span class="sc">v2 · an exhibition</span></div></header>
+<main class="wrap">
+ <div class="hero"><div><span class="sc">Drawing on the Web, NYU · 2026</span><h1 style="margin-top:12px">Seven studies, one technique each.</h1></div>
+ <p>Version one was seven separate assignments. This version presents them as a sequence: each study isolates one technique, and each note records what it taught and where it reappears in the final project, <i>From Abstraction to Understanding</i>. Pieces load only when started, so nothing moves until asked.</p></div>
+ <div class="ex"><ol class="list" id="list"></ol>
+  <div><div class="stage" id="stage"></div>
+   <div class="meta"><div><span class="sc" id="tech"></span><h2 id="ttl" style="margin-top:8px"></h2></div><a class="btn" id="full" target="_blank" rel="noopener">Open full screen</a></div>
+   <div class="notes"><div><span class="sc">The study</span><p id="n1"></p></div><div><span class="sc">What it taught</span><p id="n2"></p></div><div><span class="sc">Carried forward</span><p id="n3"></p></div></div>
+   <p class="hint" id="hint"></p>
+   <div class="pn"><button class="btn" type="button" id="prev">Previous</button><span class="sc" id="pos" aria-live="polite"></span><button class="btn" type="button" id="next">Next</button></div></div></div>
+</main>
+<footer><div class="wrap">Fish photographs in the ocean studies are found images used for coursework. Bakery icons drawn in Inkscape.</div></footer>
+<script>
+{
+const P=[
+ ["Sunset Sky","Canvas 2D · generative colour","../sunset/index.html","sunset","A generative evening whose palette is sampled from an original photograph of a Jersey City street.","Colour drawn from a real source reads as a place; colour chosen in the abstract reads as a theme.","Randomness within constraints: every state of the final piece begins from a generated, never-identical layout.","The scene animates on its own; watch the light settle."],
+ ["Ocean Remix","Web Audio API · frequency analysis","../oceanremix/index.html","oceanremix","A layered sea that listens: bass, mids and treble drive pulse, glow and hue.","How to read an analyser's frequency bins and smooth them so motion follows music without jitter.","The audio analysis that drives jitter, link distance and wave height in all three states.","Start the sound inside the piece."],
+ ["Solar System","CSS 3D transforms","../solar/index.html","solar","Eight orbits built in pure CSS 3D that tilt on hover.","Perspective and nested transforms; when motion belongs in CSS rather than in a script.","The restraint to use the simplest layer that does the job.","Hover over the system."],
+ ["Ocean, Layered","Video · blend modes · dark mode","../ocean/index.html","ocean","Video, a grid collage and blend modes, with a different sea when the system is in dark mode.","Responsive video sources and designing for a user's settings rather than overriding them.","Respecting user preferences, such as reduced motion, in version two of the final piece.","Switch your system to dark mode to see the second sea."],
+ ["Ocean Pair","Canvas · sums of sines · pixel sampling","../oceanpair/index.html","oceanpair","Waves drawn from sums of sines, and video redrawn pixel by pixel as points of light.","How a few superposed sine waves become convincing motion, and how to sample pixels efficiently.","The three-wave current of the Flow state.","No input needed: the waves and the light points run continuously."],
+ ["Sky Clock","Pointer and scroll as input","../skyclock/pointer.html","skyclock","The pointer, or the scroll, sets the time of day.","Mapping one continuous input to a whole scene; the same idea expressed through two different gestures.","The pointer as the visitor's relationship to the system: pushing, attracting, bending.","Move the pointer from left to right."],
+ ["Butter Bakery","SVG · sprite sheet","../bakery/index.html","bakery","Five icons drawn by hand in Inkscape and packed into one SVG sprite.","Vector drawing, viewBox and symbol reuse, and why one sprite beats five image requests.","Not used in the final piece; a foundation for interface icons in later work.","Resize the window; the icons stay sharp."]];
+const $=id=>document.getElementById(id);let cur=-1;
+$("list").innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span><b>${p[0]}</b></button></li>`).join("");
+function sel(i,run){cur=i;const p=P[i];
+ document.querySelectorAll("#list button").forEach(b=>b.setAttribute("aria-current",+b.dataset.i===i));
+ $("tech").textContent=p[1]+(SOUND.has(i)?" · Includes sound":"");$("ttl").textContent=p[0];$("pos").textContent=`${i+1} of ${P.length}`;$("full").href=p[2];$("n1").textContent=p[4];$("n2").textContent=p[5];$("n3").textContent=p[6];$("hint").textContent=p[7];
+ $("stage").innerHTML=run?`<iframe src="${p[2]}" title="${p[0]}" allow="autoplay; fullscreen"></iframe>`:`<img src="../../shots/${p[3]}.jpg" alt="Still of ${p[0]}"><button class="run" type="button" id="run">Start the piece</button>`;
+ try{history.replaceState(null,"","#"+(i+1))}catch(_){}}
+const SOUND=new Set([1,3]),step=d=>sel((cur+d+P.length)%P.length,false);
+document.addEventListener("click",e=>{const b=e.target.closest("#list button");if(b)sel(+b.dataset.i,false);if(e.target.id==="run"){sel(cur,true);$("stage").querySelector("iframe").focus()}
+ if(e.target.id==="prev")step(-1);if(e.target.id==="next")step(1)});
+// left and right arrows move through the sequence, except while typing or inside a running piece
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+sel(Math.max(0,Math.min(P.length-1,(parseInt(location.hash.slice(1))||1)-1)),false);
+}
+</script>
+</body>
+</html>

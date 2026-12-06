@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Word Match: bilingual vocabulary practice through memory matching. Use the built-in decks or paste your own word list.">
+<title>Word Match · Memory Matching v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@300;400;500&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--stone:#eeede9;--ink:#22211e;--mute:#7d7972;--line:#dddbd5;--ok:#3f5d45;--no:#8a3b2e;--disp:"Libre Caslon Display",Georgia,serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--zh:"Noto Serif SC","Songti SC",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 var(--text)}
+h1,h2{font-family:var(--disp);font-weight:400;margin:0;line-height:1.05}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.sc{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.btn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+header b{font:400 21px var(--disp)}
+.screen{padding:44px 0 64px}.screen[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(42px,6vw,80px)}
+.hero p{margin:0;color:var(--mute);max-width:50ch}
+fieldset{border:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px}
+legend{float:left;padding:0}
+.opts{display:flex;flex-wrap:wrap;border:1px solid var(--line);width:fit-content}
+.opts label{padding:10px 16px;cursor:pointer;border-left:1px solid var(--line);font-size:15px}
+.opts label:first-child{border-left:0}
+.opts input{position:absolute;opacity:0}
+.opts label:has(input:checked){background:var(--ink);color:var(--bg)}
+.opts label:has(input:focus-visible){outline:1px solid var(--ink);outline-offset:2px}
+.opts label:has(input:disabled){color:#bbb7af;cursor:not-allowed;text-decoration:line-through}
+#custom{margin-top:16px}
+#custom[hidden]{display:none}
+#custom textarea{width:100%;min-height:150px;border:1px solid var(--line);background:#fff;padding:11px 13px;font:15px/1.6 var(--text);resize:vertical}
+#custom textarea:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+.msg{font-size:14px;color:var(--mute);margin:8px 0 0}.msg.bad{color:var(--no)}
+.go{display:flex;gap:30px;flex-wrap:wrap;align-items:baseline;padding-top:28px}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 30px;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:26px}
+.hud .n{font:400 34px var(--disp)}
+#board{display:grid;gap:10px;justify-content:center}
+.card{all:unset;display:block;box-sizing:border-box;cursor:pointer;width:var(--cs);height:var(--cs);perspective:900px}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.in{display:block;position:relative;width:100%;height:100%;transition:transform .45s ease;transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.f{background:var(--stone)}
+.f::after{content:"";width:22%;height:1px;background:var(--mute)}
+.b{transform:rotateY(180deg);background:#fff;text-align:center;padding:8px;overflow:hidden}
+.b img{width:62%;height:62%;object-fit:contain}
+.b .w{font:400 calc(var(--cs)*.16)/1.1 var(--disp);overflow-wrap:anywhere}
+.b .z{font:400 calc(var(--cs)*.2)/1.1 var(--zh)}
+.b small{display:block;font-size:calc(var(--cs)*.095);color:var(--mute);margin-top:4px}
+.card.ok .b{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.card.no .b{border-color:var(--no)}
+.card.ok{cursor:default}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin:30px 0}
+.res div{padding:16px 18px 18px 0}.res div+div{padding-left:18px;border-left:1px solid var(--line)}
+.res b{display:block;font:400 clamp(40px,5vw,64px)/1 var(--disp)}
+.res span{font-size:14px;color:var(--mute)}
+.miss{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.miss li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.miss img{width:34px;height:34px}
+.miss .z{font-family:var(--zh);font-size:20px}
+.miss small{color:var(--mute)}
+footer .wrap{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+footer a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.hero,fieldset{grid-template-columns:1fr;gap:10px}.res{grid-template-columns:1fr}.res div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Word Match</b><button class="btn" id="snd" type="button" aria-pressed="true">Sound on</button></div></header>
+<main class="wrap">
+<section class="screen" id="s-start">
+ <div class="hero"><div><span class="sc">Memory Matching · v2</span><h1 style="margin-top:12px">Match the word to its meaning.</h1></div>
+ <p>Every match is a small act of recall: picture to word, or word to translation. Pairs you miss come back in a short review round. Teachers can paste their own list for any two languages.</p></div>
+ <fieldset><legend class="sc">Deck</legend><div><div class="opts">
+  <label><input type="radio" name="deck" value="food" checked>Food, with pictures</label><label><input type="radio" name="deck" value="school">School words</label><label><input type="radio" name="deck" value="custom">Your own list</label></div>
+  <div id="custom" hidden><label for="list" class="sc" style="display:block;margin-bottom:8px;color:var(--ink)">One pair per line: word, translation, pronunciation (optional)</label>
+   <textarea id="list" spellcheck="false" placeholder="apple, manzana&#10;library, 图书馆, túshūguǎn&#10;photosynthesis, fotosíntesis"></textarea>
+   <p class="msg" id="listmsg" aria-live="polite">Between 3 and 30 pairs. Separate with a comma or a tab.</p>
+   <div class="go" style="padding-top:12px"><button class="btn" type="button" id="copylist">Copy list to share</button></div></div></div></fieldset>
+ <fieldset><legend class="sc">Match</legend><div class="opts">
+  <label><input type="radio" name="mode" value="pe" checked>Picture · English</label><label><input type="radio" name="mode" value="pz">Picture · 中文</label><label><input type="radio" name="mode" value="ez"><span id="ezl">English · 中文</span></label></div></fieldset>
+ <fieldset><legend class="sc">Board</legend><div class="opts">
+  <label><input type="radio" name="size" value="6" checked>6 pairs</label><label><input type="radio" name="size" value="10">10 pairs</label><label><input type="radio" name="size" value="15">15 pairs</label></div></fieldset>
+ <fieldset><legend class="sc">Pronunciation</legend><div class="opts">
+  <label><input type="radio" name="py" value="1" checked>Show</label><label><input type="radio" name="py" value="0">Hide</label></div></fieldset>
+ <div class="go"><button class="btn" id="start" type="button">Begin</button><span class="sc" id="bestnow"></span></div>
+</section>
+
+<section class="screen" id="s-play" hidden>
+ <div class="hud"><div><span class="sc" id="round">Round</span><div class="n"><span id="found">0</span> / <span id="total">0</span> pairs</div></div><div class="sc">Time <span id="time">0</span>s · Misses <span id="misses">0</span></div><button class="btn" id="quit" type="button">End round</button></div>
+ <div id="board" role="group" aria-label="Cards. Arrow keys move between cards."></div>
+ <p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<section class="screen" id="s-end" hidden>
+ <span class="sc" id="endk">Round complete</span><h1 style="margin-top:12px;font-size:clamp(40px,5vw,68px)" id="endh">All pairs found.</h1>
+ <div class="res"><div><b id="r-time">0</b><span>seconds</span></div><div><b id="r-acc">0%</b><span>of turns found a pair</span></div><div><b id="r-best">–</b><span>best time for this setting</span></div></div>
+ <div id="reviewBox"><h2 style="font-size:30px;margin-bottom:12px">To review</h2><ul class="miss" id="missList"></ul></div>
+ <div class="go"><button class="btn" id="review" type="button">Review missed words</button><button class="btn" id="again" type="button">New round</button><button class="btn" id="settings" type="button">Change settings</button></div>
+</section>
+</main>
+<footer><div class="wrap"><span>Word Match 2.1 · Lists and best times stay in this browser.</span><span>Food illustrations: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0 · <a href="../memory/index.html">Version one</a></span></div></footer>
+
+<script>
+{
+const FOOD=[["avocado","avocado","牛油果","niúyóuguǒ"],["bubbletea","bubble tea","珍珠奶茶","zhēnzhū nǎichá"],["burger","burger","汉堡","hànbǎo"],["cookie","cookie","饼干","bǐnggān"],["croissant","croissant","牛角包","niújiǎobāo"],["donut","donut","甜甜圈","tiántiánquān"],["dumpling","dumpling","饺子","jiǎozi"],["fries","fries","薯条","shǔtiáo"],["hotdog","hot dog","热狗","règǒu"],["icecream","ice cream","冰淇淋","bīngqílín"],["pizza","pizza","比萨","bǐsà"],["ramen","ramen","拉面","lāmiàn"],["strawberry","strawberry","草莓","cǎoméi"],["sushi","sushi","寿司","shòusī"],["taco","taco","墨西哥卷饼","mòxīgē juǎnbǐng"],["watermelon","watermelon","西瓜","xīguā"]];
+const SCHOOL=[["teacher","老师","lǎoshī"],["student","学生","xuésheng"],["classroom","教室","jiàoshì"],["homework","作业","zuòyè"],["book","书","shū"],["pencil","铅笔","qiānbǐ"],["question","问题","wèntí"],["answer","答案","dá'àn"],["test","考试","kǎoshì"],["library","图书馆","túshūguǎn"],["lunch","午饭","wǔfàn"],["friend","朋友","péngyou"],["math","数学","shùxué"],["science","科学","kēxué"],["history","历史","lìshǐ"],["English","英语","Yīngyǔ"],["schedule","课程表","kèchéngbiǎo"],["notebook","笔记本","bǐjìběn"],["principal","校长","xiàozhǎng"],["counselor","辅导员","fǔdǎoyuán"]].map(w=>[w[0],...w]);
+const $=id=>document.getElementById(id),pick=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,IMG=k=>`../memory/images/food/${k}.svg`;
+let saved={};try{saved=JSON.parse(store.get("wm2")||"{}")||{}}catch(_){}
+let custom=[],deck,mode,py,cards,first,lock,found,turns,misses,sec,tid,missed,isReview,playing=false,muted=false;
+
+// custom list: "word, translation, pronunciation" per line; returns [pairs, skipped line numbers, over limit]
+function parse(text){const out=[],bad=[],seen=new Set();
+ text.split(/\r?\n/).forEach((l,i)=>{if(!l.trim())return;const f=l.split(/\t|,|，|;|；/).map(s=>s.trim());
+  if(f.length<2||!f[0]||!f[1]){bad.push(i+1);return}if(seen.has(f[0].toLowerCase()))return;seen.add(f[0].toLowerCase());
+  out.push(["c"+out.length,f[0].slice(0,40),f[1].slice(0,40),(f[2]||"").slice(0,40)])});
+ return [out.slice(0,30),bad,out.length>30]}
+function checkList(){const [p,bad,over]=parse($("list").value);custom=p;const m=$("listmsg");
+ m.className="msg"+(p.length<3?" bad":"");
+ m.textContent=p.length<3?`${p.length} usable pair${p.length===1?"":"s"}; at least 3 are needed.`:`${p.length} pairs ready.`+(bad.length?` Lines skipped (need a comma between word and translation): ${bad.slice(0,6).join(", ")}${bad.length>6?"…":""}.`:"")+(over?" Only the first 30 are used.":"");
+ store.set("wm2list",$("list").value);sync()}
+const DECKS={food:{pics:true,zh:true,w:()=>FOOD},school:{pics:false,zh:true,w:()=>SCHOOL},custom:{pics:false,zh:false,w:()=>custom}};
+const bkey=n=>`best_${pick("deck")}_${pick("mode")}_${n}`;
+function sync(){ // keep the options valid for the chosen deck
+ const d=DECKS[pick("deck")],n=d.w().length;$("custom").hidden=pick("deck")!=="custom";
+ document.querySelectorAll("input[name=mode]").forEach(i=>{i.disabled=!d.pics&&i.value!=="ez"});
+ if(!d.pics)document.querySelector("input[name=mode][value=ez]").checked=true;
+ $("ezl").textContent=d.zh?"English · 中文":"Word · Translation";
+ document.querySelectorAll("input[name=size]").forEach(i=>{i.disabled=+i.value>n&&i.value!=="6"});
+ if(document.querySelector("input[name=size]:checked").disabled)document.querySelector("input[name=size][value='6']").checked=true;
+ $("start").disabled=n<3;$("start").style.opacity=n<3?.4:1;
+ const b=+store.get(bkey(Math.min(+pick("size"),n)));$("bestnow").textContent=b?`Best for this setting: ${b} s`:"";
+}
+["deck","mode","size","py"].forEach(n=>{if(saved[n]){const el=document.querySelector(`input[name=${n}][value="${saved[n]}"]`);if(el)el.checked=true}});
+$("list").value=store.get("wm2list")||"";
+if($("list").value)checkList();
+$("s-start").addEventListener("change",sync);
+let lt;$("list").addEventListener("input",()=>{clearTimeout(lt);lt=setTimeout(checkList,250)});
+$("copylist").addEventListener("click",e=>{const t=$("list").value,b=e.target,done=m=>{b.textContent=m;setTimeout(()=>b.textContent="Copy list to share",2000)};
+ const sel=()=>{$("list").select();done("Selected: copy it")};try{navigator.clipboard.writeText(t).then(()=>done("Copied"),sel)}catch(_){sel()}});
+
+const snd={ok:new Audio("../memory/images/correct.wav"),no:new Audio("../memory/images/wrong.wav")};
+const play=k=>{if(muted)return;const a=snd[k].cloneNode();a.volume=.5;a.play().catch(()=>{})};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){["s-start","s-play","s-end"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+function face(w,k){
+ if(k==="p")return `<img src="${IMG(w[0])}" alt="" data-w="${esc(w[1])}" onerror="this.outerHTML='<span class=w>'+this.dataset.w+'</span>'">`;
+ if(k==="e")return `<span class="w">${esc(w[1])}</span>`;
+ const p=py&&w[3]?`<small>${esc(w[3])}</small>`:"";
+ return deck.zh?`<span><span class="z" lang="zh">${esc(w[2])}</span>${p}</span>`:`<span><span class="w">${esc(w[2])}</span>${p}</span>`}
+const label=(w,k)=>k==="p"?"picture of "+w[1]:k==="e"?w[1]:w[2]+(py&&w[3]?", "+w[3]:"");
+function layout(){if(!cards)return;const n=cards.length,cols=n<=12?4:n<=20?5:6,avail=Math.min(innerWidth,1040)-2*Math.max(innerWidth*.04,16);
+ const cs=Math.max(56,Math.min(130,Math.floor((avail-(cols-1)*10)/cols)));const B=$("board");B.style.gridTemplateColumns=`repeat(${cols},${cs}px)`;B.style.setProperty("--cs",cs+"px")}
+addEventListener("resize",layout);
+function tick(on){clearInterval(tid);if(on)tid=setInterval(()=>$("time").textContent=++sec,1000)}
+document.addEventListener("visibilitychange",()=>{if(playing)tick(!document.hidden)});
+function start(words,review){
+ deck=DECKS[pick("deck")];mode=pick("mode");py=pick("py")==="1";isReview=review;
+ store.set("wm2",JSON.stringify({deck:pick("deck"),mode,size:pick("size"),py:pick("py")}));
+ const kinds=mode.split("");cards=shuffle(words.flatMap(w=>kinds.map(k=>({w,k}))));
+ first=null;lock=false;found=0;turns=0;misses=0;sec=0;missed=new Set();
+ $("total").textContent=words.length;$("found").textContent=0;$("misses").textContent=0;$("time").textContent=0;
+ $("round").textContent=review?"Review round":"Round";layout();
+ $("board").innerHTML=cards.map((d,i)=>`<button class="card" type="button" data-i="${i}" aria-label="Card ${i+1}, face down"><span class="in"><span class="f"></span><span class="b">${face(d.w,d.k)}</span></span></button>`).join("");
+ playing=true;tick(true);show("s-play");$("board").querySelector(".card").focus();
+}
+$("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||lock||c.classList.contains("up"))return;
+ const d=cards[+c.dataset.i];c.classList.add("up");c.setAttribute("aria-label",label(d.w,d.k));
+ if(!first){first=c;return}
+ turns++;const a=cards[+first.dataset.i];
+ if(a.w===d.w){[first,c].forEach(x=>{x.classList.add("ok");x.setAttribute("aria-disabled","true")});first=null;found++;$("found").textContent=found;play("ok");
+  $("live").textContent=`Match: ${d.w[1]}, ${d.w[2]}.`;if(found===cards.length/2)setTimeout(end,RM?200:700)}
+ else{misses++;$("misses").textContent=misses;missed.add(a.w);missed.add(d.w);play("no");lock=true;const f=first;f.classList.add("no");c.classList.add("no");
+  $("live").textContent=`Not a pair: ${label(a.w,a.k)} and ${label(d.w,d.k)}.`;
+  setTimeout(()=>{[f,c].forEach(x=>{x.classList.remove("up","no");x.setAttribute("aria-label",`Card ${+x.dataset.i+1}, face down`)});first=null;lock=false},1100)}
+});
+$("board").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(!c)return;const cols=getComputedStyle($("board")).gridTemplateColumns.split(" ").length,i=+c.dataset.i;
+ const m={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];if(m===undefined)return;e.preventDefault();const t=$("board").children[i+m];t&&t.focus()});
+function end(){if(!playing)return;playing=false;tick(false);const pairs=cards.length/2,done=found===pairs;
+ const key=bkey(pairs),best=+store.get(key)||0,nb=!isReview&&done&&(!best||sec<best);if(nb)store.set(key,sec);
+ $("r-time").textContent=sec;$("r-acc").textContent=turns?Math.round(100*found/turns)+"%":"–";$("r-best").textContent=nb?sec+" new":best||"–";
+ $("endk").textContent=isReview?"Review complete":"Round complete";
+ $("endh").textContent=!done?"Round ended early.":missed.size?`${missed.size} word${missed.size>1?"s":""} worth another look.`:"Every pair, no misses.";
+ const m=[...missed];$("reviewBox").hidden=!m.length;$("review").hidden=m.length<2;
+ $("missList").innerHTML=m.map(w=>`<li>${deck.pics?`<img src="${IMG(w[0])}" alt="">`:""}<span><b style="font-weight:400">${esc(w[1])}</b> · <span${deck.zh?' class="z" lang="zh"':""}>${esc(w[2])}</span>${w[3]?`<br><small>${esc(w[3])}</small>`:""}</span></li>`).join("");
+ show("s-end");$("again").focus()}
+const fresh=()=>start(shuffle(DECKS[pick("deck")].w().slice()).slice(0,+pick("size")),false);
+$("start").addEventListener("click",fresh);$("again").addEventListener("click",fresh);
+$("review").addEventListener("click",()=>start([...missed],true));
+$("settings").addEventListener("click",()=>{show("s-start");sync()});
+$("quit").addEventListener("click",end);
+$("snd").addEventListener("click",e=>{muted=!muted;e.target.textContent=muted?"Sound off":"Sound on";e.target.setAttribute("aria-pressed",!muted)});
+sync();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: rgba(255,255,255,0.92); }
+
+.page--pointer { overflow: hidden; }
+.page--scroll { overflow-x: hidden; }
+.stage { width: 100vw; height: 100vh; }
+
+/*Sky Drawing*/
+.sky {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  --t: 0.5;
+  --h: 0.5;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,0.12), transparent 55%),
+    linear-gradient(to bottom,
+      hsl(calc(220 - 160 * var(--t)) 70% calc(18% + 42% * var(--t))) 0%,
+      hsl(calc(240 - 200 * var(--t)) 75% calc(10% + 28% * var(--t))) 60%,
+      hsl(calc(250 - 210 * var(--t)) 70% calc(6% + 12% * var(--t))) 100%
+    );
+  transition: background 280ms ease;
+  overflow: hidden;
+}
+
+/*Scroll*/
+.sky--fixed {
+  position: fixed;
+  inset: 0;
+}
+
+.ground {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 22vh;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.0));
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--t));
+  transition: opacity 280ms ease;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.9) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.75) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.6) 0 1px, transparent 2px);
+  background-size: 220px 220px, 320px 320px, 480px 480px;
+  background-position: 20px 40px, 120px 160px, 60px 200px;
+}
+
+/*orbit*/
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(70vmin, 520px);
+  height: min(70vmin, 520px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: clamp(34px, 6vmin, 64px);
+  height: clamp(34px, 6vmin, 64px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,215,120,0.9) 55%, rgba(255,140,60,0.9));
+  box-shadow:
+    0 0 18px rgba(255,220,160,0.55),
+    0 0 40px rgba(255,160,80,0.35);
+  transition: transform 220ms ease;
+}
+
+.ui {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  max-width: 70ch;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.22);
+  backdrop-filter: blur(6px);
+}
+.title { margin: 0 0 4px 0; font-size: clamp(18px, 2.4vmin, 26px); }
+.hint { margin: 0 0 8px 0; font-size: clamp(13px, 1.8vmin, 16px); opacity: 0.9; }
+.link { color: rgba(255,255,255,0.92); text-decoration: underline; }
+
+/*Scroll reminder*/
+.scroll-meter {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 10px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  overflow: hidden;
+}
+.scroll-bar {
+  width: 100%;
+  height: 0%;
+  background: rgba(255,255,255,0.65);
+  transition: height 120ms linear;
+}
+
+.scroll-spacer { height: 260vh; }
+
+.sky-objects{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.page--scroll .sun,
+.page--scroll .moon{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  transition: transform 0.1s linear;
+}
+.page--scroll .sun{
+  background: radial-gradient(circle at 30% 30%, #fff, #ffd166 60%, #ff8c42);
+  box-shadow:0 0 30px rgba(255,200,120,.6);
+}
+.page--scroll .moon{
+  background:#e8eefc;
+  box-shadow:0 0 20px rgba(200,220,255,.5);
+}
+.page--scroll .sun { opacity: calc(1 - var(--t)); }
+.page--scroll .moon { opacity: var(--t); }
+
+/*Responsive*/
+@media (max-width: 520px) {
+  .ui { left: 10px; right: 10px; }
+  .orbit { top: 56%; }
+}
+

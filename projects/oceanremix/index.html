@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Ocean Remix Audio Visualization</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="notification">
+      <p>Tap to enter the Ocean Wonderland (This project includes sound).</p>
+      <button id="startButton" type="button">Dive In</button>
+    </div>
+
+    <main id="stage" aria-label="Ocean audio visualization drawing">
+      <video id="bgVideo" class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="video/sea-1080.mp4" type="video/mp4">
+      </video>
+
+      <section class="photo-grid" aria-label="Fish collage">
+        <img src="images/fish1.jpg" alt="">
+        <img src="images/fish2.jpg" alt="">
+        <img src="images/fish3.jpg" alt="">
+        <img src="images/fish4.jpg" alt="">
+      </section>
+
+      <div class="overlay overlay--tint" aria-hidden="true"></div>
+      <div class="overlay overlay--glow" aria-hidden="true"></div>
+      <div class="overlay overlay--bubbles" aria-hidden="true"></div>
+      <div class="audio-pulse" aria-hidden="true"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

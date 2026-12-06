@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sky Clock — Scroll</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body class="page page--scroll">
+        <main class="stage" aria-label="Interactive Sky Clock (scroll)">
+            <div class="scroll-spacer" aria-hidden="true"></div>
+
+            <div class="sky sky--fixed" id="sky">
+                <div class="stars" aria-hidden="true"></div>
+                <div class="sky-objects">
+                    <div class="sun" id="sun"></div>
+                    <div class="moon" id="moon"></div>
+                </div>
+                <div class="ground" aria-hidden="true"></div>
+                <div class="ui">
+                    <h1 class="title">Sky Clock</h1>
+                    <p class="hint">Scroll to let time pass</p>
+                    <a class="link" href="pointer.html">← Back to Pointer Page</a>
+                </div>
+                <div class="scroll-meter" aria-hidden="true">
+                    <div class="scroll-bar" id="scrollBar"></div>
+                </div>
+            </div>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>

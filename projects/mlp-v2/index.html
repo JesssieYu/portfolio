@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meaningful Learning Planner · v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--stone:#eeede9;--ink:#22211e;--mute:#7d7972;--line:#dddbd5;--ok:#3f5d45;--disp:"Libre Caslon Display",Georgia,serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 var(--text)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.08}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.sc{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,250,248,.95);z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:62px}
+header b{font:400 21px var(--disp)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav button,.tabs button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent}
+nav button[aria-selected=true],.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+nav button:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.intro h1{font-size:clamp(40px,5.4vw,72px)}
+.intro p{margin:0;color:var(--mute);max-width:52ch}
+.tabs{display:flex;gap:28px;padding:22px 0;border-bottom:1px solid var(--ink)}
+.tabs button span{font-family:var(--disp);font-size:15px;letter-spacing:0;margin-right:8px}
+.pane{display:none;padding:32px 0 56px}.pane.on{display:block}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row>.sc{padding-top:4px}
+.row h3{font-size:26px;margin-bottom:6px}
+.row p.h{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:62ch}
+label{display:block;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;border:1px solid var(--line);background:#fff;padding:11px 13px;border-radius:0}
+input:focus,textarea:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.btn{all:unset;cursor:pointer;display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px;margin:14px 26px 0 0}
+.btn[disabled]{opacity:.4;cursor:default}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q:first-child{border-top:0;padding-top:4px}
+.q .qt{font:400 20px/1.35 var(--disp);margin:0 0 8px}
+.q .qt i{font-style:normal;font-family:var(--text);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:10px}
+.guide{margin-top:12px;padding:14px 16px;background:var(--stone);font-size:15px;display:none}
+.guide.on{display:block}
+.guide b{font-weight:500}
+.tag{font-size:12.5px;color:var(--mute);margin-left:6px}
+.tag.ok{color:var(--ok)}
+.cnt{display:flex;align-items:center;gap:14px;margin-top:8px}
+.cnt output{font:400 30px var(--disp);min-width:32px}
+.cnt button{all:unset;cursor:pointer;width:30px;height:30px;border:1px solid var(--line2,#c9c6bf);text-align:center;line-height:28px}
+.cnt button:focus-visible{outline:1px solid var(--ink)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:6px;border:1px solid var(--line);width:fit-content}
+.scale label{margin:0;padding:8px 14px;cursor:pointer;border-left:1px solid var(--line);font-size:14px}
+.scale label:first-child{border-left:0}
+.scale input{position:absolute;opacity:0}
+.scale label:has(input:checked){background:var(--ink);color:var(--bg)}
+.scale label:has(input:focus-visible){outline:1px solid var(--ink);outline-offset:2px}
+.chk label{display:flex;gap:10px;align-items:baseline;margin:8px 0;font-size:15.5px}
+.chk input{accent-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:400;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.big{font:400 clamp(44px,6vw,80px)/1 var(--disp)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:28px}
+.stats div{padding:16px 18px 18px 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.note{font-size:14px;color:var(--mute);max-width:66ch}
+.warn{background:var(--ink);color:var(--bg);font-size:14.5px;padding:10px 0}
+.nextp{margin:0;padding:24px 0 0;text-align:right}
+.tw{overflow-x:auto}
+td.act{white-space:nowrap;text-align:right}td.act .btn{margin:0 0 0 18px}
+.det{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;margin:4px 0 8px;background:var(--stone);padding:16px 18px}
+.det dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:3px}.det dd{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ftr{padding-top:22px;padding-bottom:30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:560px){.det{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:14px;transition:transform .35s ease;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.intro,.row{grid-template-columns:1fr;gap:10px}.stats{grid-template-columns:1fr}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Meaningful Learning Planner</b>
+<nav aria-label="Views" role="tablist"><button role="tab" data-view="session" aria-selected="true">Session</button><button role="tab" data-view="history" aria-selected="false">History</button><button role="tab" data-view="study" aria-selected="false">Study</button></nav></div></header>
+<div class="warn" id="warn" role="alert" hidden><div class="wrap">This browser is not saving your work (private browsing or blocked storage). Use History, then Download backup, before closing the page.</div></div>
+
+<main class="wrap">
+<section id="v-session">
+ <div class="intro"><div><span class="sc" id="sessLabel">Session 1</span><h1 style="margin-top:12px">One class, before, during and after.</h1></div>
+ <p>A planner built on self-regulated learning: set a goal, engage, then reflect. Practice questions come with a guide, but the guide is meant for after an attempt, not instead of one. Everything saves automatically in this browser.</p></div>
+ <div class="tabs" role="tablist" aria-label="Phase"><button role="tab" data-ph="before" aria-selected="true"><span>i</span>Before</button><button role="tab" data-ph="during" aria-selected="false"><span>ii</span>During</button><button role="tab" data-ph="after" aria-selected="false"><span>iii</span>After</button></div>
+
+ <div class="pane on" id="ph-before">
+  <div class="row"><span class="sc">Course</span><div>
+   <label for="course">Course or topic</label><input id="course" type="text" data-f="course" placeholder="Learning and the Meaning of Life">
+   <label for="date">Class date</label><input id="date" type="date" data-f="date"></div></div>
+  <div class="row"><span class="sc">Goal</span><div><h3>What should be clearer by the end of class?</h3>
+   <p class="h">A goal stated as understanding, not as a task. "Explain why X", rather than "finish the reading".</p>
+   <textarea id="goal" data-f="goal" aria-label="Learning goal" placeholder="By the end of class I want to be able to explain…"></textarea></div></div>
+  <div class="row"><span class="sc">Retrieval practice</span><div><h3>Questions before the reading is discussed</h3>
+   <p class="h">Enter the reading or topic, then answer each question in your own words. Opening a guide without an attempt is allowed, and noted.</p>
+   <label for="reading">Reading or topic</label><input id="reading" type="text" data-f="reading" placeholder="Dewey, Experience and Education, ch. 3">
+   <button class="btn" type="button" id="gen">Generate questions</button>
+   <div id="quiz" aria-live="polite"></div></div></div>
+  <p class="nextp"><button class="btn" type="button" data-goto="during">Next · During class</button></p>
+ </div>
+
+ <div class="pane" id="ph-during">
+  <div class="row"><span class="sc">Notes</span><div><h3>Ideas, examples, connections</h3>
+   <textarea id="notes" data-f="notes" aria-label="Class notes" style="min-height:160px"></textarea></div></div>
+  <div class="row"><span class="sc">Participation</span><div style="display:flex;flex-wrap:wrap;gap:40px">
+   <div><label>Questions asked</label><div class="cnt"><button type="button" data-c="asked" data-d="-1" aria-label="One fewer question asked">−</button><output id="c-asked">0</output><button type="button" data-c="asked" data-d="1" aria-label="One more question asked">+</button></div></div>
+   <div><label>Questions answered</label><div class="cnt"><button type="button" data-c="answered" data-d="-1" aria-label="One fewer question answered">−</button><output id="c-answered">0</output><button type="button" data-c="answered" data-d="1" aria-label="One more question answered">+</button></div></div></div></div>
+  <div class="row"><span class="sc">Attention</span><div><h3>How present were you?</h3>
+   <div class="scale" role="radiogroup" aria-label="Focus, 1 to 5" id="focus"></div>
+   <div class="chk" style="margin-top:18px">
+    <label><input type="checkbox" data-h="connect"> Connected the topic to my own experience</label>
+    <label><input type="checkbox" data-h="peer"> Discussed one idea with a peer</label>
+    <label><input type="checkbox" data-h="single"> Kept to one task; no multitasking</label></div></div></div>
+  <p class="nextp"><button class="btn" type="button" data-goto="after">Next · After class</button></p>
+ </div>
+
+ <div class="pane" id="ph-after">
+  <div class="row"><span class="sc">Reflection</span><div>
+   <label for="learned">What do you understand now that you did not before?</label><textarea id="learned" data-f="learned"></textarea>
+   <label for="unclear">What is still unclear?</label><textarea id="unclear" data-f="unclear" placeholder="This carries forward: it becomes the first question of your next session."></textarea></div></div>
+  <div class="row"><span class="sc">Next step</span><div>
+   <label for="assign">Upcoming assignment</label><input id="assign" type="text" data-f="assign">
+   <label for="step">One first step, small enough to start today</label><input id="step" type="text" data-f="step"></div></div>
+  <div class="row"><span class="sc">Close</span><div><p class="h">Closing the session stores it in History and opens a new one. Anything left unclear becomes a review question.</p>
+   <button class="btn" type="button" id="close">Close session</button></div></div>
+ </div>
+</section>
+
+<section id="v-history" hidden>
+ <div class="intro"><div><span class="sc">History</span><h1 style="margin-top:12px">What the sessions show.</h1></div>
+ <p>No points and no grade. Three signals the research on self-regulated learning cares about: whether practice was attempted before checking, how present the learner was, and whether reflection happened.</p></div>
+ <div class="stats" id="stats" style="margin-top:32px"></div>
+ <div class="tw"><table><thead><tr><th>Date</th><th>Course</th><th>Attempted first</th><th>Focus</th><th>Reflection</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="hist"></tbody></table></div>
+ <div class="row" style="border-bottom:0;margin-top:24px"><span class="sc">Your data</span><div><p class="h">Sessions live only in this browser. A backup file holds every session, including notes and reflections: keep it private. Restore it here or on another device.</p>
+  <button class="btn" type="button" id="bk">Download backup</button><button class="btn" type="button" id="rsb">Restore from backup</button><input type="file" id="rs" accept="application/json,.json" hidden></div></div>
+</section>
+
+<section id="v-study" hidden>
+ <div class="intro"><div><span class="sc">Pilot study</span><h1 style="margin-top:12px">For participants.</h1></div>
+ <p>This version records how the planner is used so that a small pilot can ask one question: do students attempt practice before opening the guide? Nothing leaves this browser unless you export it.</p></div>
+ <div class="row"><span class="sc">What is recorded</span><div><p class="h" style="color:var(--ink)">Events only: when questions are generated, whether a guide was opened with or without an attempt, the length of an attempt (not its text), the time between seeing a question and opening its guide, focus ratings, and whether reflections were written. Notes and reflection text are never included in the export.</p></div></div>
+ <div class="row"><span class="sc">Participant</span><div><label for="pid">Participant code (given by the researcher)</label><input id="pid" type="text" placeholder="P03" style="max-width:220px" autocomplete="off">
+  <div class="chk" style="margin-top:14px"><label><input type="checkbox" id="consent"> I have read what is recorded above and agree to share this export with the researcher.</label></div>
+  <div><button class="btn" type="button" id="csv">Export log (CSV)</button><button class="btn" type="button" id="wipe">Delete all data</button></div>
+  <p class="note" id="logn" style="margin-top:16px"></p></div></div>
+ <div class="row"><span class="sc">Design</span><div><p class="h">Five to eight students, one course, three weeks. Primary measure: share of guide openings that follow an attempt. Secondary: self-rated focus, reflection completion, and a short exit interview. A second phase replaces the template guide with a language-model guide to test whether AI help shortens independent attempts.</p></div></div>
+</section>
+</main>
+<footer class="wrap ftr">Meaningful Learning Planner 2.1 · Everything stays in this browser unless you download it.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY="mlp2",$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const blank=()=>({id:Date.now(),course:"",date:new Date().toISOString().slice(0,10),goal:"",reading:"",quiz:[],notes:"",asked:0,answered:0,focus:0,habits:{},learned:"",unclear:"",assign:"",step:""});
+// storage can be blocked (private browsing, sandboxed embeds): never let it crash the app
+const store={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(_){return false}},del:k=>{try{localStorage.removeItem(k)}catch(_){}}};
+const valid=o=>!!o&&typeof o==="object"&&!!o.cur&&Array.isArray(o.done)&&Array.isArray(o.log);
+let S;try{S=JSON.parse(store.get(KEY))}catch(_){}
+if(!valid(S))S={pid:"",cur:blank(),done:[],log:[]};
+let warned=false;const save=()=>{if(!store.set(KEY,JSON.stringify(S))&&!warned){warned=true;$("#warn").hidden=false}};
+const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const nl=s=>esc(s||"").replace(/\n/g,"<br>")||"–";
+const det=s=>`<dl class="det">${[["Goal",s.goal],["Reading",s.reading],["Understood now",s.learned],["Still unclear",s.unclear],["Next step",[s.assign,s.step].filter(Boolean).join(": ")],["Notes",s.notes]].map(([k,v])=>`<dt>${k}</dt><dd>${nl(v)}</dd>`).join("")}</dl>`;
+const log=(ev,o={})=>{S.log.push({t:new Date().toISOString(),sid:S.cur.id,ev,...o});save()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
+
+/* template question bank: retrieval and elaboration prompts, each with a guide that gives structure, not an answer */
+const BANK=[
+ ["State the central claim of {t} in one sentence, without looking.","<b>Structure.</b> Subject, claim, and the reason the author gives. If you needed to look, note which part you could not recall: that is today's goal."],
+ ["Explain one key idea from {t} to someone outside the course.","<b>Structure.</b> Define the idea in plain words, give one example, then say why it matters. Jargon is a sign the idea is not yet your own."],
+ ["Where would {t} be wrong, or incomplete?","<b>Structure.</b> Name a case the argument does not cover, and what the author might reply. Disagreement grounded in the text counts as understanding."],
+ ["Connect {t} to something you have experienced or studied before.","<b>Structure.</b> Name the earlier idea or experience, the point of overlap, and one difference."],
+ ["Write the question about {t} you most want answered in class.","<b>Structure.</b> A good question names the specific passage or concept and what about it does not yet fit."]];
+function genQuiz(){
+ const t=S.cur.reading.trim()||"today's reading";
+ const prev=S.done.length?S.done[S.done.length-1].unclear.trim():"";
+ const qs=BANK.slice(0,4).map(([q,g])=>({q:q.replace("{t}",t),g,a:"",open:false}));
+ if(prev)qs.unshift({q:"Last session, this was unclear: “"+prev.slice(0,160)+"”. Explain it now, as far as you can.",g:"<b>Structure.</b> Say what you now understand, and what is still missing. Bring the missing piece to class.",a:"",open:false,review:true});
+ S.cur.quiz=qs;S.cur.shown=Date.now();log("quiz_generated",{n:qs.length,review:!!prev});renderQuiz();
+}
+function renderQuiz(){
+ $("#quiz").innerHTML=S.cur.quiz.map((x,i)=>`<div class="q"><p class="qt"><i>${x.review?"Review":"Q"+(i+1)}</i>${esc(x.q)}</p>
+  <textarea data-q="${i}" aria-label="Your attempt at question ${i+1}" placeholder="Your attempt">${esc(x.a)}</textarea>
+  <button class="btn" type="button" data-g="${i}" ${x.open?"disabled":""}>${x.open?"Guide open":x.a.trim()?"Compare with guide":"Open guide without attempting"}</button>${x.open?`<span class="tag${x.first?" ok":""}">${x.first?"Attempted first":"Opened before attempting"}</span>`:""}
+  <div class="guide${x.open?" on":""}">${x.g}</div></div>`).join("");
+}
+function fill(){
+ const c=S.cur;$$("[data-f]").forEach(el=>el.value=c[el.dataset.f]||"");
+ $("#c-asked").value=c.asked;$("#c-answered").value=c.answered;
+ $("#focus").innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="focus" value="${n}" ${c.focus==n?"checked":""}>${n}${n===1?" · scattered":n===5?" · fully present":""}</label>`).join("");
+ $$("[data-h]").forEach(b=>b.checked=!!c.habits[b.dataset.h]);
+ $("#sessLabel").textContent="Session "+(S.done.length+1);$("#pid").value=S.pid;renderQuiz();
+}
+let deb;document.addEventListener("input",e=>{const el=e.target;
+ if(el.dataset.f){S.cur[el.dataset.f]=el.value}
+ else if(el.dataset.q){const x=S.cur.quiz[+el.dataset.q];x.a=el.value;const b=el.nextElementSibling;if(!x.open)b.textContent=x.a.trim()?"Compare with guide":"Open guide without attempting"}
+ else if(el.id==="pid"){S.pid=el.value.trim()}
+ clearTimeout(deb);deb=setTimeout(save,300)});
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.name==="focus"){S.cur.focus=+el.value;log("focus",{focus:+el.value})}
+ if(el.dataset.h){S.cur.habits[el.dataset.h]=el.checked;save()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.view){$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));["session","history","study"].forEach(v=>$("#v-"+v).hidden=v!==b.dataset.view);if(b.dataset.view==="history")hist();if(b.dataset.view==="study")logn();scrollTo(0,0)}
+ else if(b.dataset.ph){$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".pane").forEach(p=>p.classList.toggle("on",p.id==="ph-"+b.dataset.ph))}
+ else if(b.id==="gen"){if(S.cur.quiz.some(x=>x.open)&&!confirm("Replace the current questions?"))return;genQuiz()}
+ else if(b.dataset.g){const i=+b.dataset.g,x=S.cur.quiz[i];x.open=true;x.first=x.a.trim().length>0;
+  log("guide_opened",{q:i,review:!!x.review,attempted:x.first,chars:x.a.trim().length,ms:Date.now()-(S.cur.shown||Date.now())});renderQuiz();
+  toast(x.first?"Compare: what did your attempt include, and what did it miss?":"Noted. Try writing one line before the next guide.")}
+ else if(b.dataset.c){const k=b.dataset.c;S.cur[k]=Math.max(0,S.cur[k]+ +b.dataset.d);$("#c-"+k).value=S.cur[k];log("participation",{kind:k,value:S.cur[k]})}
+ else if(b.id==="close"){const c=S.cur;if(!c.goal.trim()&&!c.learned.trim()&&!c.quiz.length){toast("Add a goal or a reflection before closing.");return}
+  log("session_closed",{focus:c.focus,reflection:c.learned.trim().length>0,unclear:c.unclear.trim().length>0});
+  S.done.push(c);S.cur=blank();S.cur.course=c.course;save();fill();$(".tabs button").click();scrollTo(0,0);toast("Session stored. A new one is open.")}
+ else if(b.id==="csv")csv();
+ else if(b.id==="wipe"){if(confirm("Delete every session and the usage log from this browser? Download a backup first if you may need them.")){store.del(KEY);location.reload()}}
+ else if(b.dataset.goto){$(`.tabs [data-ph="${b.dataset.goto}"]`).click();$(".tabs").scrollIntoView({behavior:"smooth"})}
+ else if(b.dataset.os){const r=$("#sd-"+b.dataset.os),o=r.hidden;r.hidden=!o;b.setAttribute("aria-expanded",o);b.textContent=o?"Close":"Open"}
+ else if(b.dataset.del){const i=+b.dataset.del;if(confirm(`Delete the session from ${S.done[i].date}? This cannot be undone.`)){S.done.splice(i,1);log("session_deleted");save();hist();$("#sessLabel").textContent="Session "+(S.done.length+1)}}
+ else if(b.id==="bk"){dl(`planner-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(S,null,1),"application/json");toast("Backup downloaded.")}
+ else if(b.id==="rsb")$("#rs").click();
+});
+function rate(list){const g=list.flatMap(s=>s.quiz.filter(x=>x.open));return g.length?Math.round(100*g.filter(x=>x.first).length/g.length):null}
+function hist(){
+ const all=[...S.done],r=rate(all),f=all.filter(s=>s.focus),fa=f.length?(f.reduce((a,s)=>a+s.focus,0)/f.length).toFixed(1):"–",rf=all.filter(s=>s.learned.trim()).length;
+ $("#stats").innerHTML=`<div><div class="big">${r===null?"–":r+"%"}</div><span>of guide openings followed an attempt</span></div><div><div class="big">${fa}</div><span>average focus, out of 5</span></div><div><div class="big">${rf}/${all.length}</div><span>sessions with a written reflection</span></div>`;
+ $("#hist").innerHTML=all.length?all.map((s,i)=>[s,i]).reverse().map(([s,i])=>{const x=rate([s]);return `<tr><td>${esc(s.date)}</td><td>${esc(s.course||"–")}</td><td>${x===null?"–":x+"%"}</td><td>${s.focus||"–"}</td><td>${s.learned.trim()?"Yes":"–"}</td><td class="act"><button class="btn" type="button" data-os="${i}" aria-expanded="false" aria-controls="sd-${i}">Open</button><button class="btn" type="button" data-del="${i}">Delete</button></td></tr><tr id="sd-${i}" hidden><td colspan="6">${det(s)}</td></tr>`}).join(""):`<tr><td colspan="6" style="color:var(--mute)">No closed sessions yet. Close a session from its After phase.</td></tr>`;
+}
+function logn(){$("#logn").textContent=S.log.length+" events recorded in this browser."}
+function csv(){
+ if(!S.pid){toast("Enter your participant code first.");$("#pid").focus();return}
+ if(!$("#consent").checked){toast("Tick the consent box first.");$("#consent").focus();return}
+ const cols=["participant","time","session","event","question","review","attempted","attempt_chars","ms_to_guide","focus","kind","value","reflection","unclear"];
+ const rows=S.log.map(l=>[S.pid,l.t,l.sid,l.ev,l.q??"",l.review??"",l.attempted??"",l.chars??"",l.ms??"",l.focus??"",l.kind??"",l.value??"",l.reflection??"",l.unclear??""]);
+ const txt=[cols,...rows].map(r=>r.map(v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(",")).join("\n");
+ dl(`mlp-log-${S.pid}.csv`,txt,"text/csv");log("exported");toast("Log downloaded. Send the file to the researcher.");
+}
+$("#rs").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(_){}
+  if(!valid(o)){toast("That file is not a planner backup.");return}
+  if(!confirm(`Replace the sessions in this browser with the ${o.done.length} in this backup?`))return;
+  S=o;save();fill();hist();toast("Backup restored.")};r.readAsText(f);e.target.value=""});
+fill();
+}
+</script>
+</body>
+</html>

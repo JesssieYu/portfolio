@@ -1,0 +1,54 @@
+/*
+Drawing on the Web
+2 horizontally-aligned canvas elements
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgb(24, 58, 92), rgb(7, 18, 31) 60%),
+    rgb(7, 18, 31);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+#frame {
+  width: 1260px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+}
+
+canvas {
+  width: 600px;
+  height: 400px;
+  display: block;
+  border-radius: 10px;
+  background: rgb(4, 14, 24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 1260px) {
+  #frame {
+    width: auto;
+  }
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(circle at top, rgb(18, 42, 68), rgb(5, 10, 18) 60%),
+      rgb(5, 10, 18);
+  }
+}
+

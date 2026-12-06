@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal First · Integrating IT in the Classroom v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--stone:#eeede9;--ink:#22211e;--mute:#7d7972;--line:#dddbd5;--disp:"Libre Caslon Display",Georgia,serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 var(--text)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.08}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.sc{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.btn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:62px;border-bottom:1px solid var(--line)}
+header b{font:400 21px var(--disp)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(42px,6vw,80px)}
+.hero p{margin:0;color:var(--mute);max-width:50ch}
+.step{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.step h2{font-size:26px;margin-bottom:12px}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.goals label{display:block;padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s}
+.goals label b{display:block;font:400 20px/1.2 var(--disp);margin-bottom:4px}
+.goals label span{font-size:14px;color:var(--mute)}
+.goals input,.cons input{position:absolute;opacity:0}
+.goals label:has(input:checked){background:var(--ink);color:var(--bg)}
+.goals label:has(input:checked) span{color:#c9c6bf}
+.goals label:has(input:focus-visible),.cons label:has(input:focus-visible){outline:1px solid var(--ink);outline-offset:-3px}
+.cons{display:flex;flex-wrap:wrap;gap:10px}
+.cons label{padding:9px 14px;border:1px solid var(--line);cursor:pointer;font-size:15px}
+.cons label:has(input:checked){border-color:var(--ink);background:var(--stone)}
+.cons label:has(input:checked)::before{content:"✓ "}
+#plan{padding:36px 0 60px}
+#plan[hidden]{display:none}
+.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.plan-h h2{font-size:clamp(32px,4vw,52px)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols>div{padding:20px 20px 24px 0}
+.cols>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.cols h3{font-size:22px;margin:8px 0 8px}
+.cols p,.cols li{font-size:15px;margin:0 0 8px}
+.cols ul{margin:0;padding-left:18px}
+.adapt{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px}
+.adapt ul{margin:0;padding:0;list-style:none}
+.adapt li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.adapt li b{font-weight:500}
+.why{background:var(--stone);padding:18px 20px;margin-top:22px;font-size:15px}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.fields label{font-size:14px;color:var(--mute)}
+.fields input{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;padding:10px 12px;font:inherit;color:var(--ink)}
+.fields input:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+.lmeta{font-size:15px;color:var(--mute);margin-top:8px}
+.empty{padding:36px 0 60px;color:var(--mute)}
+@media(max-width:620px){.fields{grid-template-columns:1fr}}
+footer .wrap{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+@media(max-width:820px){.hero,.step,.adapt{grid-template-columns:1fr;gap:10px}.cols{grid-template-columns:1fr 1fr}.cols>div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:520px){.cols{grid-template-columns:1fr}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media print{header,footer,.hero,.step,.noprint{display:none!important}body{background:#fff;font-size:11pt}#plan{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Goal First</b><span class="sc">Integrating IT in the Classroom · v4</span></div></header>
+<main class="wrap">
+ <div class="hero"><div><span class="sc">A planning tool for new teachers</span><h1 style="margin-top:12px">Start with the learning. Then choose the tool.</h1></div>
+ <p>Versions one to three explained this idea. This version applies it: choose what students should be able to do, describe the classroom, and receive a one-page plan with a strategy, a tool, a way to check learning, and the reasoning behind each.</p></div>
+ <div class="step"><span class="sc">01 · Goal</span><div><h2>By the end of the lesson, students should be able to…</h2><div class="goals" id="goals"></div></div></div>
+ <div class="step"><span class="sc">02 · Classroom</span><div><h2>Which of these describe the class?</h2><div class="cons" id="cons"></div></div></div>
+ <div class="step"><span class="sc">03 · Details</span><div><h2>For the printed plan <span class="sc" style="vertical-align:middle">optional</span></h2>
+  <div class="fields"><label>Lesson<input id="f-t" type="text" maxlength="80" placeholder="Fractions on a number line"></label><label>Subject<input id="f-s" type="text" maxlength="40" placeholder="Math"></label><label>Grade<input id="f-g" type="text" maxlength="20" placeholder="Grade 4"></label></div></div></div>
+ <p class="empty" id="empty">Choose a goal above and the plan appears here.</p>
+ <section id="plan" aria-live="polite" hidden></section>
+</main>
+<footer><div class="wrap"><span>Tool names are examples; use those approved by your school.</span><span><a href="../itclass-v3/index.html">Version three</a> · <a href="../itclass-v2/index.html">two</a> · <a href="../itclass-v1/index.html">one</a></span></div></footer>
+<script>
+{
+const G={
+ vocab:{l:"Use new vocabulary",d:"Recognise and use key terms in context",s:"Station rotation, one digital vocabulary station",sd:"Groups rotate through three or four stations; one uses devices for picture-and-audio vocabulary practice while another meets the teacher.",t:"Shared slide deck with images and recorded audio per term",tx:["Google Slides or PowerPoint","Padlet for student-made examples"],c:"Exit ticket: each student uses two new terms in one sentence about the lesson.",w:"Universal Design for Learning: multiple means of representation (image, sound, text) give every student more than one route to a word's meaning. CAST, 2018."},
+ check:{l:"Show what they understood, today",d:"Surface misunderstandings while there is still time to act",s:"Quick formative checks, two or three per lesson",sd:"Pause at planned points and ask every student to respond at once; adjust the next ten minutes from what the responses show.",t:"Anonymous poll or short form",tx:["Google Forms or Microsoft Forms","Kahoot or Quizizz for review"],c:"The check itself: decide in advance what share of correct responses means moving on.",w:"Formative assessment works when evidence changes the next instructional step, not when it is only collected. Black and Wiliam, 1998."},
+ pace:{l:"Learn a procedure at their own pace",d:"Watch, pause and replay the steps that are hard",s:"Flipped mini-lesson",sd:"A short recorded explanation is watched before or at the start of class; class time goes to practice and questions.",t:"A captioned video under five minutes, split by step",tx:["Screen recording on the class site or LMS","Captions on by default"],c:"Students attempt one problem without the video, then rewatch only the step they missed.",w:"Segmenting: learners understand more when an explanation is broken into learner-paced parts. Mayer, Multimedia Learning, 2009."},
+ collab:{l:"Build an idea together",d:"Discuss, compare and combine perspectives",s:"Structured collaboration with assigned roles",sd:"Small groups work in one shared space; each member holds a role (recorder, questioner, connector) that rotates.",t:"One shared document or board per group",tx:["Google Docs with a template","Padlet board per group"],c:"Each group posts one claim and one question; the teacher reads all boards before the debrief.",w:"Collaboration supports learning when individual contributions are visible and accountable, not only when students sit together. Johnson and Johnson, 2009."},
+ express:{l:"Show understanding in more than one way",d:"Choose how to demonstrate what they know",s:"Choice board",sd:"Three to six options (write, draw, record, build) all assessed against the same short rubric.",t:"A choice board on the class site",tx:["Canva for Education for visuals","Audio or video recording for spoken responses"],c:"One shared rubric with two or three criteria, used for every option.",w:"Universal Design for Learning: multiple means of action and expression. The goal is fixed; the route to showing it is flexible. CAST, 2018."}};
+const C={
+ ml:["Multilingual learners","Turn on captions and add a bilingual glossary with images. Allow first drafts or discussion in a student's home language before the English product (translanguaging; García and Li Wei, 2014)."],
+ dev:["Limited devices","Use the device as one station rather than one per student, or pair students on a device with defined roles. Keep a paper version of every digital task."],
+ abs:["Frequent absences","Post the plan, materials and recording on the class site the same day, so a missed lesson is recoverable at home."],
+ net:["Unreliable internet","Download videos in advance and keep an offline or printed fallback. Avoid tools that require every student online at once."],
+ young:["Younger students (K–2)","Use one tool for the whole unit, model each step aloud, and keep any on-screen text to a word or picture per instruction."]};
+const $=id=>document.getElementById(id);
+$("goals").innerHTML=Object.entries(G).map(([k,g])=>`<label><input type="radio" name="goal" value="${k}"><b>${g.l}</b><span>${g.d}</span></label>`).join("");
+$("cons").innerHTML=Object.entries(C).map(([k,c])=>`<label><input type="checkbox" value="${k}">${c[0]}</label>`).join("");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const F=()=>({t:$("f-t").value.trim(),s:$("f-s").value.trim(),g:$("f-g").value.trim()});
+const sel=()=>({gk:(document.querySelector("input[name=goal]:checked")||{}).value,ck:[...document.querySelectorAll("#cons input:checked")].map(i=>i.value)});
+// state lives in the URL hash, so a reload or bookmark returns the same plan without any storage
+function saveHash(){const {gk,ck}=sel(),f=F(),q=new URLSearchParams();if(gk)q.set("g",gk);if(ck.length)q.set("c",ck.join(","));if(f.t)q.set("t",f.t);if(f.s)q.set("s",f.s);if(f.g)q.set("gr",f.g);
+ try{history.replaceState(null,"","#"+q.toString())}catch(_){}}
+function loadHash(){const q=new URLSearchParams(location.hash.slice(1));const g=q.get("g");
+ if(g&&G[g])document.querySelector(`input[name=goal][value="${g}"]`).checked=true;
+ (q.get("c")||"").split(",").forEach(k=>{if(C[k])document.querySelector(`#cons input[value="${k}"]`).checked=true});
+ $("f-t").value=q.get("t")||"";$("f-s").value=q.get("s")||"";$("f-g").value=q.get("gr")||""}
+function asText(){const {gk,ck}=sel(),g=G[gk],f=F();
+ return [`LESSON PLAN · GOAL FIRST`,[f.t,f.s,f.g].filter(Boolean).join(" · "),"",`Goal: students will ${g.l.toLowerCase()}. ${g.d}.`,`Strategy: ${g.s}. ${g.sd}`,`Tool: ${g.t} (${g.tx.join("; ")})`,`Check: ${g.c}`,
+  ...(ck.length?["","Adapted for this class:",...ck.map(k=>`- ${C[k][0]}: ${C[k][1]}`)]:[]),"",`Why this works: ${g.w}`].filter((l,i)=>i!==1||l).join("\n")}
+function render(){saveHash();const gk=document.querySelector("input[name=goal]:checked");$("empty").hidden=!!gk;if(!gk)return;const g=G[gk.value],cs=[...document.querySelectorAll("#cons input:checked")].map(i=>C[i.value]),f=F();
+ const p=$("plan");p.hidden=false;p.innerHTML=`<div class="plan-h"><div><span class="sc">Lesson plan · goal first</span><h2 style="margin-top:10px">${f.t?esc(f.t)+": s":"S"}tudents will ${g.l.toLowerCase()}.</h2>${f.s||f.g?`<p class="lmeta">${esc([f.s,f.g].filter(Boolean).join(" · "))}</p>`:""}</div><div class="noprint" style="display:flex;gap:26px;flex-wrap:wrap"><button class="btn" type="button" id="cp">Copy as text</button><button class="btn" type="button" onclick="print()">Print the plan</button></div></div>
+ <div class="cols"><div><span class="sc">Goal</span><h3>${g.l}</h3><p>${g.d}.</p></div><div><span class="sc">Strategy</span><h3>${g.s}</h3><p>${g.sd}</p></div><div><span class="sc">Tool</span><h3>${g.t}</h3><ul>${g.tx.map(t=>`<li>${t}</li>`).join("")}</ul></div><div><span class="sc">Check</span><h3>How you will know</h3><p>${g.c}</p></div></div>
+ ${cs.length?`<div class="adapt"><span class="sc">Adapted for this class</span><ul>${cs.map(c=>`<li><b>${c[0]}.</b> ${c[1]}</li>`).join("")}</ul></div>`:""}
+ <div class="why"><span class="sc" style="display:block;margin-bottom:6px">Why this works</span>${g.w}</div>`}
+document.addEventListener("change",e=>{if(e.target.closest("#goals,#cons")){const first=$("plan").hidden;render();if(first&&e.target.name==="goal")$("plan").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+let ft;document.querySelector(".fields").addEventListener("input",()=>{clearTimeout(ft);ft=setTimeout(render,200)});
+document.addEventListener("click",e=>{if(e.target.id!=="cp")return;const b=e.target,t=asText(),done=m=>{b.textContent=m;setTimeout(()=>b.textContent="Copy as text",2200)};
+ const fb=()=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();done(ok?"Copied":"Copy blocked: use Print")};
+ try{navigator.clipboard.writeText(t).then(()=>done("Copied"),fb)}catch(_){fb()}});
+loadHash();render();
+}
+</script>
+</body>
+</html>
